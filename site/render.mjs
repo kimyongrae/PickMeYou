@@ -57,6 +57,7 @@ ${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></scrip
     return '<'+tag+href+' class="preset-card"><span class="preset-picture">'+art(image,40)+'</span><span class="preset-copy"><strong>'+m[id]+'</strong></span></'+tag+'>';
   }).join('');
   const consent = page==='privacy'?`<label class="privacy-toggle"><input type="checkbox" id="allow-statistics">${e.analytics}</label>`:'';
+  const privacyContact = page==='privacy'?`<p>${e.privacyContact} · <a class="contact-link" href="mailto:${config.contact}">${config.contact}</a></p>`:'';
   const contact = page==='contact'?`<a class="contact-link" href="mailto:${config.contact}?subject=PickMeYou">${e.email}</a>`:'';
   const ad = tool && config.ads ? `<aside class="ad-space" aria-label="${e.ad}"><small>${e.ad}</small><ins class="adsbygoogle" data-ad-client="${config.publisher}" data-ad-slot="${config.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`:'';
   const workspace = tool ? `<h1 id="page-title" class="sr-only">${title}</h1>
@@ -67,7 +68,7 @@ ${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></scrip
 <noscript>${e.noscript}</noscript></section><section class="settings" id="settings" aria-label="${m.settings}"><div class="settings-heading"><div class="panel-title"><h2>${panel}</h2></div></div>${preview}<div class="round-options">${m[number?'excludeNumbers':'excludeEntries']}</div></section></div>
 <section class="presets" aria-labelledby="presets-title"><h2 id="presets-title"><i data-icon="layers"></i><span>${presetTitle}</span></h2><div class="preset-grid" id="preset-grid">${staticPresets}</div></section>
 <article class="tool-guide"><h2>${e.how}</h2><p>${description}</p><p>${article.how}</p><h2>${e.faq}</h2><details><summary>${article.question}</summary><p>${article.answer}</p></details></article>${ad}` :
-`<article class="info-card"><h1 id="page-title">${title}</h1><p>${description}</p>${consent}${contact}</article>`;
+`<article class="info-card"><h1 id="page-title">${title}</h1><p>${description}</p>${consent}${privacyContact}${contact}</article>`;
   const fields={lang,page,mode,game:number?page:'',skip:e.skip,head,home:path('roulette'),homeLabel:m.home,brand:lang==='ko'?'픽미<b>유</b>':'PickMe<b>You</b>',tools:m.tools,nav,languageSelect,historyButton,content:workspace,footer,dialogs};
   return template.replace(/\{\{(\w+)\}\}/g,(_,key)=>fields[key]);
 }

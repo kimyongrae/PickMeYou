@@ -22,7 +22,8 @@
     "contact": [
       "문의",
       "오류나 접근성 문제를 알려주세요. 사용한 기능 주소, 브라우저, 재현 순서를 포함하고 참가자 이름은 빼 주세요. 이메일 버튼을 누르면 메일 앱이 열립니다."
-    ]
+    ],
+    "privacyContact": "개인정보 관련 문의"
   },
   "en": {
     "how": "How to use it",
@@ -47,7 +48,8 @@
     "contact": [
       "Contact PickMeYou support",
       "Report a problem or accessibility barrier. Include the tool URL, browser and steps to reproduce it. Leave out participant names. The email link opens your mail app."
-    ]
+    ],
+    "privacyContact": "Privacy inquiries"
   },
   "ja": {
     "how": "使い方",
@@ -72,7 +74,8 @@
     "contact": [
       "お問い合わせ",
       "不具合や使いにくい点をお知らせください。利用したページのURL、ブラウザ、操作手順を添え、参加者名は含めないでください。リンクからメールアプリが開きます。"
-    ]
+    ],
+    "privacyContact": "個人情報に関するお問い合わせ"
   },
   "de": {
     "how": "Anleitung",
@@ -97,7 +100,8 @@
     "contact": [
       "Kontakt",
       "Melde Fehler oder Barrieren mit Seitenadresse, Browser und den nötigen Schritten. Lass Namen der Teilnehmenden weg. Der Link öffnet dein E-Mail-Programm."
-    ]
+    ],
+    "privacyContact": "Datenschutzanfragen"
   },
   "es": {
     "how": "Cómo usarlo",
@@ -122,7 +126,8 @@
     "contact": [
       "Contacto",
       "Comunica errores o problemas de accesibilidad. Incluye la dirección de la herramienta, el navegador y los pasos para reproducir el problema. Omite los nombres de participantes. El enlace abre tu aplicación de correo."
-    ]
+    ],
+    "privacyContact": "Consultas sobre privacidad"
   },
   "fr": {
     "how": "Mode d’emploi",
@@ -147,7 +152,8 @@
     "contact": [
       "Contacter PickMeYou",
       "Signalez une erreur ou un problème d’accessibilité. Indiquez l’adresse de l’outil, votre navigateur et les étapes suivies, sans inclure les noms des participants. Le lien ouvre votre messagerie."
-    ]
+    ],
+    "privacyContact": "Questions sur la confidentialité"
   },
   "pt": {
     "how": "Como usar",
@@ -172,6 +178,7 @@
     "contact": [
       "Contacto e apoio",
       "Informe erros ou dificuldades de acesso. Inclua o endereço da ferramenta, o navegador e os passos que seguiu, sem nomes dos participantes. O link abre a aplicação de e-mail."
-    ]
+    ],
+    "privacyContact": "Questões de privacidade"
   }
 }
