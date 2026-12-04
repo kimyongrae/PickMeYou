@@ -24,7 +24,6 @@ export function render({lang,page,books,editorial,template,scripts,style,config}
 <link rel="canonical" href="${absolute}">
 ${alt}
 <link rel="alternate" hreflang="x-default" href="${origin+pagePath('en',page)}">
-<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="PickMeYou">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${brand}">
 <meta property="og:title" content="${escape(fullTitle)}"><meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${absolute}"><meta property="og:image" content="${origin}/share/${pictures[page]||'wheel'}.png">
@@ -38,11 +37,9 @@ ${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></scrip
   const nav = ['roulette','names','numbers'].map(id=>`<a href="${path(id==='numbers'?'dice':id)}" data-mode="${id}" ${mode===id?'aria-current="page"':''}>${art(pictures[id]||'dice',24)}${m[id]}</a>`).join('');
   const langLinks = Object.entries(languages).map(([l,name])=>`<option lang="${l}" value="${pagePath(l,page)}" ${l===lang?'selected':''}>${name}</option>`).join('');
   const languageSelect = `<select id="language-select" aria-label="${m.language}">${langLinks}</select>`;
-  const links = games.filter(id=>id!==page).map(id=>`<a href="${path(id)}">${books[lang][id].title}</a>`).join('');
   const infoLinks = information.map(id=>`<a href="${path(id)}">${e[id][0]}</a>`).join('');
-  const footer = `<footer class="page-footer"><nav aria-label="${brand}">${infoLinks}<a href="/rss.xml">RSS</a></nav>
+  const footer = `<footer class="page-footer"><nav aria-label="${brand}">${infoLinks}</nav>
 <noscript>${Object.entries(languages).map(([l,name])=>`<a lang="${l}" href="${pagePath(l,page)}">${name}</a>`).join(' · ')}</noscript></footer>`;
-  const related = `<section class="related"><h2>${e.related}</h2><nav>${links}</nav></section>`;
   const historyButton = tool ? `<button type="button" id="history-button" class="history-button" aria-label="${m.history}"><i data-icon="history"></i><span>${m.history}</span></button>` : '';
   const dialogs = tool ? `<dialog id="result-dialog" class="result-dialog"><div id="result-content"></div></dialog>
 <dialog id="history-dialog" class="history-dialog" aria-label="${m.history}"><div class="history-heading"><h2><i data-icon="history"></i>${m.history}</h2><button type="button" class="icon-button" data-close="history-dialog" aria-label="${m.close}"><i data-icon="x"></i></button></div><div id="history-content"></div></dialog>
@@ -69,8 +66,8 @@ ${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></scrip
 <div class="play-controls"><button type="button" id="play" class="play-button" disabled>${m[({roulette:'spin',names:'pickName',dice:'roll',lotto:'drawSix',cards:'flip'})[page]]}</button><small class="keyboard-hint"></small></div>
 <noscript>${e.noscript}</noscript></section><section class="settings" id="settings" aria-label="${m.settings}"><div class="settings-heading"><div class="panel-title"><h2>${panel}</h2></div></div>${preview}<div class="round-options">${m[number?'excludeNumbers':'excludeEntries']}</div></section></div>
 <section class="presets" aria-labelledby="presets-title"><h2 id="presets-title"><i data-icon="layers"></i><span>${presetTitle}</span></h2><div class="preset-grid" id="preset-grid">${staticPresets}</div></section>
-<article class="tool-guide"><h2>${e.how}</h2><p>${description}</p><p>${article.how}</p><h2>${e.faq}</h2><details><summary>${article.question}</summary><p>${article.answer}</p></details></article>${related}${ad}` :
-`<article class="info-card"><h1 id="page-title">${title}</h1><p>${description}</p>${consent}${contact}</article>${related}`;
+<article class="tool-guide"><h2>${e.how}</h2><p>${description}</p><p>${article.how}</p><h2>${e.faq}</h2><details><summary>${article.question}</summary><p>${article.answer}</p></details></article>${ad}` :
+`<article class="info-card"><h1 id="page-title">${title}</h1><p>${description}</p>${consent}${contact}</article>`;
   const fields={lang,page,mode,game:number?page:'',skip:e.skip,head,home:path('roulette'),homeLabel:m.home,brand:lang==='ko'?'픽미<b>유</b>':'PickMe<b>You</b>',tools:m.tools,nav,languageSelect,historyButton,content:workspace,footer,dialogs};
   return template.replace(/\{\{(\w+)\}\}/g,(_,key)=>fields[key]);
 }

@@ -2,7 +2,6 @@
   "ko": {
     "how": "사용 방법",
     "faq": "자주 묻는 질문",
-    "related": "관련 추첨 도구",
     "skip": "본문으로 건너뛰기",
     "noscript": "추첨을 시작하려면 JavaScript를 켜 주세요.",
     "ad": "광고",
@@ -28,7 +27,6 @@
   "en": {
     "how": "How to use it",
     "faq": "Common questions",
-    "related": "Related tools",
     "skip": "Skip to content",
     "noscript": "Enable JavaScript to start a draw.",
     "ad": "Advertisement",
@@ -54,7 +52,6 @@
   "ja": {
     "how": "使い方",
     "faq": "よくある質問",
-    "related": "関連ツール",
     "skip": "本文へ移動",
     "noscript": "抽選を始めるにはJavaScriptを有効にしてください。",
     "ad": "広告",
@@ -80,7 +77,6 @@
   "de": {
     "how": "Anleitung",
     "faq": "Häufige Fragen",
-    "related": "Weitere Werkzeuge",
     "skip": "Zum Inhalt springen",
     "noscript": "Aktiviere JavaScript, um eine Ziehung zu starten.",
     "ad": "Anzeige",
@@ -106,7 +102,6 @@
   "es": {
     "how": "Cómo usarlo",
     "faq": "Preguntas frecuentes",
-    "related": "Herramientas relacionadas",
     "skip": "Saltar al contenido",
     "noscript": "Activa JavaScript para iniciar un sorteo.",
     "ad": "Publicidad",
@@ -132,7 +127,6 @@
   "fr": {
     "how": "Mode d’emploi",
     "faq": "Questions fréquentes",
-    "related": "Outils associés",
     "skip": "Aller au contenu",
     "noscript": "Activez JavaScript pour lancer un tirage.",
     "ad": "Publicité",
@@ -158,7 +152,6 @@
   "pt": {
     "how": "Como usar",
     "faq": "Perguntas frequentes",
-    "related": "Ferramentas relacionadas",
     "skip": "Ir para o conteúdo",
     "noscript": "Ative o JavaScript para iniciar o sorteio.",
     "ad": "Publicidade",

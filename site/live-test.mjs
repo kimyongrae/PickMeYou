@@ -14,6 +14,7 @@ async function pageCheck(path,lang,page) {
  return html;
 }
 const home=await pageCheck('/','ko','roulette');
+assert.ok(!home.includes('class="related"') && !home.includes('/rss.xml'));
 for(const marker of ['067ce825069cbb3bf0c4831953c4faf6d871d135','1B679955FB88C4882191A16103CA7FAA'])assert.ok(home.includes(marker));
 for(const lang of Object.keys(languages))await Promise.all(pages.map(page=>pageCheck(pagePath(lang,page),lang,page)));
 const parser=new XMLParser(),seen=new Set();
@@ -26,12 +27,12 @@ for(const entry of (await xml('/sitemap.xml')).sitemapindex.sitemap){
  for(const url of urls)seen.add(url.loc);
 }
 assert.equal(seen.size,pages.length*Object.keys(languages).length);
-assert.ok((await xml('/rss.xml')).rss.channel.item);
 assert.match(await (await get('/robots.txt')).text(),/Sitemap: https:\/\/pickmeyou\.dayrvia\.com\/sitemap\.xml/);
 const redirect=await get('/numbers?game=cards&lang=ja');
 assert.equal(redirect.status,200);
 assert.match(await redirect.text(),/type="module"/);
 assert.equal((await get('/this-feature-does-not-exist')).status,404);
+assert.equal((await get('/rss.xml')).status,404);
 assert.equal((await get('/site/deploy.mjs')).status,404);
 const stylesheet=home.match(/href="(\/static\/site-[^"]+\.css)"/)[1];
 assert.match((await get(stylesheet)).headers.get('cache-control'),/immutable/);

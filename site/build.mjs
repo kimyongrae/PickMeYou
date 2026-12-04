@@ -5,7 +5,7 @@ import {build} from 'esbuild';
 import sharp from 'sharp';
 import {origin,languages,pages,pagePath} from './routes.js';
 import {messages,builtIns,europeanPortuguese} from '../messages.js';
-import {render,escape} from './render.mjs';
+import {render} from './render.mjs';
 
 const project=fileURLToPath(new URL('../',import.meta.url));
 process.chdir(project);
@@ -67,8 +67,6 @@ await copyFile(join(out,'ko/dice.html'),join(out,'numbers.html'));
 await copyFile('site/headers.txt',join(out,'_headers'));
 await put('sitemap.xml',xml+'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+codes.map(l=>'<sitemap><loc>'+origin+'/sitemap-'+l+'.xml</loc></sitemap>').join('')+'</sitemapindex>');
 await put('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n');
-const updates=JSON.parse(await read('site/updates.json'));
-await put('rss.xml',xml+'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>픽미유 업데이트</title><link>'+origin+'/</link><description>픽미유 기능과 사용 방법 업데이트</description><language>ko</language><atom:link href="'+origin+'/rss.xml" rel="self" type="application/rss+xml"/>'+updates.map(u=>'<item><title>'+escape(u.title)+'</title><link>'+origin+u.path+'</link><guid isPermaLink="false">'+escape(u.id)+'</guid><pubDate>'+new Date(u.date).toUTCString()+'</pubDate><description>'+escape(u.text)+'</description></item>').join('')+'</channel></rss>');
 await put('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 · PickMeYou</title><main><h1>404 · Page not found</h1><p>PickMeYou</p>'+codes.map(l=>'<a lang="'+l+'" href="'+pagePath(l,'roulette')+'">'+languages[l]+'</a>').join(' · ')+'</main></html>');
 if(ads)await put('ads.txt','google.com, '+publisher.slice(3)+', DIRECT, f08c47fec0942fa0\n');
 console.log('Built '+codes.length*pages.length+' localized pages and '+codes.length+' language sitemaps.');
