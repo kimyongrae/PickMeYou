@@ -9,3 +9,19 @@
   Cache-Control: public, max-age=86400
 /share/*
   Cache-Control: public, max-age=86400
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ko/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/en/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/ja/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/de/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/es/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/fr/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/pt/*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {XMLValidator,XMLParser} from 'fast-xml-parser';
+import {languages,pages,pagePath,origin} from './routes.js';
+
+const get = path => fetch(origin+path,{redirect:'manual',signal:AbortSignal.timeout(20000)});
+async function pageCheck(path,lang,page) {
+ const r=await get(path);
+ assert.equal(r.status,200,path);
+ const html=await r.text();
+ assert.ok(html.includes('<html lang="'+lang+'">'),path);
+ assert.ok(html.includes('rel="canonical" href="'+origin+pagePath(lang,page)+'"'),path);
+ assert.match(r.headers.get('cache-control')||'',/no-transform/,path);
+ assert.doesNotMatch(html,/<script[^>]+src=["'][^"']*cloudflareinsights/i,path);
+ return html;
+}
+const home=await pageCheck('/','ko','roulette');
+for(const marker of ['067ce825069cbb3bf0c4831953c4faf6d871d135','1B679955FB88C4882191A16103CA7FAA'])assert.ok(home.includes(marker));
+for(const lang of Object.keys(languages))await Promise.all(pages.map(page=>pageCheck(pagePath(lang,page),lang,page)));
+const parser=new XMLParser(),seen=new Set();
+async function xml(path){
+ const response=await get(path);assert.equal(response.status,200,path);
+ const body=await response.text();assert.equal(XMLValidator.validate(body),true,path);return parser.parse(body);
+}
+for(const entry of (await xml('/sitemap.xml')).sitemapindex.sitemap){
+ const urls=(await xml(new URL(entry.loc).pathname)).urlset.url;
+ for(const url of urls)seen.add(url.loc);
+}
+assert.equal(seen.size,pages.length*Object.keys(languages).length);
+assert.ok((await xml('/rss.xml')).rss.channel.item);
+assert.match(await (await get('/robots.txt')).text(),/Sitemap: https:\/\/pickmeyou\.dayrvia\.com\/sitemap\.xml/);
+const redirect=await get('/numbers?game=cards&lang=ja');
+assert.equal(redirect.status,301);assert.equal(new URL(redirect.headers.get('location'),origin).pathname,'/ja/cards');
+assert.equal((await get('/this-feature-does-not-exist')).status,404);
+assert.equal((await get('/site/deploy.mjs')).status,404);
+const stylesheet=home.match(/href="(\/static\/site-[^"]+\.css)"/)[1];
+assert.match((await get(stylesheet)).headers.get('cache-control'),/immutable/);
+console.log('Live checks passed: '+seen.size+' pages, ownership, feeds, consent, caching, redirect and 404.');

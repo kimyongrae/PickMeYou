@@ -12,7 +12,8 @@
     "prestart": "npm run build",
     "test:browser": "node site/browser-test.mjs",
     "deploy": "npm run build && npm test && node site/deploy.mjs",
-    "test:a11y": "node site/accessibility.mjs"
+    "test:a11y": "node site/accessibility.mjs",
+    "test:live": "node site/live-test.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",
