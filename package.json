@@ -11,7 +11,7 @@
     "predev": "npm run build",
     "prestart": "npm run build",
     "test:browser": "node site/browser-test.mjs",
-    "deploy": "npm run build && npm test && node site/deploy.mjs",
+    "deploy": "npm run build && npm test && npx wrangler pages deploy dist --project-name pickmeyou-static --branch main",
     "test:a11y": "node site/accessibility.mjs",
     "test:live": "node site/live-test.mjs"
   },

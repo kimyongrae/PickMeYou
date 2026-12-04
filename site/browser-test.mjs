@@ -46,6 +46,9 @@ try {
  }
  assert.equal(winners.size,2);assert.equal(await p.locator('#play').isDisabled(),true);
  await p.reload();await p.locator('#reset-round').click();assert.equal(await p.locator('#play').isEnabled(),true);
+ for(const [oldPath,newPath] of [['/numbers?game=cards&lang=ja','/ja/cards'],['/names?lang=fr-CA','/fr/names'],['/roulette?lang=en-GB','/en/roulette'],['/?lang=ja','/ja/roulette']]){
+  await p.goto(oldPath);await p.waitForURL('**'+newPath);await p.locator('#play:enabled').waitFor();
+ }
  assert.equal(external.size,0,'Unexpected requests '+[...external]);assert.deepEqual(errors,[]);
  console.log(JSON.stringify({draws:35,widths:[320,360,375,390,768,1024,1440],consoleErrors:errors.length,externalRequests:external.size,metrics}));
 }finally{await browser.close()}

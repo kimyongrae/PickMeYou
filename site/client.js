@@ -1,5 +1,16 @@
+import {legacyTarget} from './routes.js';
+const legacy = legacyTarget(new URL(location.href), navigator.languages?.[0] || navigator.language);
+if (legacy) {
+  const target = new URL(legacy, location.origin);
+  const params = new URL(location.href).searchParams;
+  params.delete('lang');
+  params.delete('game');
+  target.search = params.toString();
+  target.hash = location.hash;
+  location.replace(target.href);
+}
 const select = document.querySelector('#language-select');
-if (location.pathname === '/' && select) {
+if (!legacy && location.pathname === '/' && select) {
   let saved;
   try { saved = localStorage.getItem('pickmeyou.language'); } catch {}
   const choices = [...select.options];

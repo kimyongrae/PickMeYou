@@ -14,7 +14,7 @@ Node.js 22.12 이상에서 `npm ci`, `npm run build`, `npm test`를 순서대로
 
 ## 운영
 
-`npm run deploy`는 빌드와 정적 검사를 거쳐 기존 Cloudflare Worker `pickmeyou`에 업로드합니다. 실행 환경에 Worker 배포 권한이 있는 `CLOUDFLARE_API_TOKEN`을 설정합니다. 공개 주소는 기존 사용자 정의 도메인을 사용합니다. 정적 파일을 우선 제공하고 옛 주소와 루트 분기에만 경량 라우팅을 사용합니다. 별도 데이터베이스는 없습니다. `site/headers.txt`가 해시 파일과 일반 파일의 캐시 정책을 정의합니다.
+`npm run deploy`는 빌드와 정적 검사를 거쳐 Cloudflare Pages 프로젝트 `pickmeyou-static`에 업로드합니다. 실행 환경에 Pages 배포 권한이 있는 `CLOUDFLARE_API_TOKEN`을 설정합니다. 공개 주소는 기존 사용자 정의 도메인을 사용합니다. 이전 주소는 정적 페이지에서 브라우저가 언어와 게임을 확인해 새 주소로 이동합니다. 별도 데이터베이스는 없습니다. `site/headers.txt`가 해시 파일과 일반 파일의 캐시 정책을 정의합니다.
 
 운영 사이트의 개인정보처리방침에서 선택한 방문자만 Cloudflare Web Analytics에 포함됩니다. 운영자는 Cloudflare Web Analytics에서 페이지 경로와 유입 사이트를, 검색엔진의 인증된 웹마스터 계정에서 검색어와 노출을 확인할 수 있습니다. 통계 동의는 철회할 수 있으며 브라우저의 DNT/GPC 설정도 존중합니다.
 

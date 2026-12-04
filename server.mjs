@@ -1,7 +1,6 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {resolve,extname} from 'node:path';
-import {legacyTarget} from './site/routes.js';
 
 const root=resolve('dist');
 const types={'.html':'text/html; charset=utf-8','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.mp3':'audio/mpeg'};
@@ -10,12 +9,6 @@ const server=createServer(async(req,res)=>{
   const url=new URL(req.url,'http://localhost');
   const path=url.pathname;
   if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'}).end();return;}
-  const target=legacyTarget(url,(req.headers['accept-language']||'ko').split(',')[0]);
-  if(target){
-   const permanent=url.searchParams.has('lang')||path.replace(/\/$/,'')==='/ko/roulette';
-   url.searchParams.delete('lang');url.searchParams.delete('game');
-   res.writeHead(permanent?301:302,{Location:target+(url.searchParams.size?'?'+url.searchParams:''),Vary:'Accept-Language'}).end();return;
-  }
   if(!/^\/[a-zA-Z0-9./_-]*$/.test(path)||path.includes('..'))throw Error();
   if(path!=='/' && (path.endsWith('/') || path.endsWith('.html'))){
    const clean=path.replace(/\/$|\.html$/,'').replace(/^\/index$/,'/') || '/';
