@@ -1,0 +1,37 @@
+{
+  "roulette": {
+    "title": "Roue de la chance personnalisable",
+    "description": "Faites tourner une roue pour choisir un repas, une boisson ou trancher entre oui et non.",
+    "how": "Choisissez un thème ou modifiez les options, puis lancez la roue. Chaque case a la même chance de sortir.",
+    "question": "Comment éviter de tirer deux fois une option ?",
+    "answer": "Activez l’exclusion avant le tirage. Réinitialisez la manche pour remettre toutes les options dans la roue."
+  },
+  "names": {
+    "title": "Tirage au sort de prénoms",
+    "description": "Désignez une personne pour un exposé ou une équipe pour le prochain tour à partir de listes distinctes.",
+    "how": "Choisissez une liste et remplacez les exemples. Pour fixer un ordre de passage, activez l’exclusion avant le premier tirage.",
+    "question": "Comment distinguer deux personnes de même prénom ?",
+    "answer": "Ajoutez une initiale ou un groupe. L’exclusion se base sur le texte exact de chaque entrée."
+  },
+  "dice": {
+    "title": "Dé virtuel à six faces",
+    "description": "Lancez un dé pour un jeu de société, une activité en classe ou pour départager deux joueurs.",
+    "how": "Lancez le dé pour obtenir un chiffre de 1 à 6. Les résultats récents permettent de comparer les lancers.",
+    "question": "Un chiffre peut-il sortir deux fois de suite ?",
+    "answer": "Oui. Laissez l’exclusion désactivée pour un dé classique. Activez-la pour tirer chaque face une seule fois."
+  },
+  "lotto": {
+    "title": "Générateur de numéros de loto 6/45",
+    "description": "Tirez six numéros distincts de 1 à 45 et consultez la combinaison par ordre croissant.",
+    "how": "Lancez le tirage pour voir apparaître les six boules. Les dernières combinaisons restent visibles à côté du jeu.",
+    "question": "Un numéro peut-il apparaître deux fois dans une grille ?",
+    "answer": "Les six numéros sont différents. Ce tirage aléatoire ne permet pas de prédire les numéros gagnants."
+  },
+  "cards": {
+    "title": "Nombre aléatoire entre 1 et 100",
+    "description": "Tirez une carte numérotée de 1 à 100 pour une tombola, un exercice ou un jeu en classe.",
+    "how": "Retournez une carte. Pour tirer des tickets sans remise, activez l’exclusion avant de commencer.",
+    "question": "Les nombres 1 et 100 sont-ils inclus ?",
+    "answer": "Oui. Après 100 tirages sans remise, réinitialisez la manche pour retrouver toutes les cartes."
+  }
+}

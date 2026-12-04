@@ -1,0 +1,37 @@
+{
+  "roulette": {
+    "title": "Roleta de decisões online",
+    "description": "Gire uma roleta com as suas opções para escolher o almoço, uma bebida ou uma resposta de sim ou não.",
+    "how": "Escolha um tema ou edite as opções e gire a roleta. Cada parte tem a mesma probabilidade de sair.",
+    "question": "Como evitar que uma opção se repita?",
+    "answer": "Ative a exclusão antes de girar. Reinicie a rodada para voltar a incluir todas as opções."
+  },
+  "names": {
+    "title": "Sorteio de nomes online",
+    "description": "Escolha quem vai apresentar um trabalho ou qual grupo começa, usando listas separadas.",
+    "how": "Selecione uma lista e substitua os nomes de exemplo. Para definir uma ordem de apresentação, ative a exclusão antes do primeiro sorteio.",
+    "question": "Como distinguir duas pessoas com o mesmo nome?",
+    "answer": "Acrescente uma inicial ou o nome do grupo. A exclusão considera o texto exato de cada entrada."
+  },
+  "dice": {
+    "title": "Dado virtual de seis faces",
+    "description": "Lance um dado para um jogo de tabuleiro, uma atividade na aula ou um desempate.",
+    "how": "Lance o dado para obter um número de 1 a 6. Consulte os resultados recentes para comparar as jogadas.",
+    "question": "O mesmo número pode sair duas vezes?",
+    "answer": "Sim. Para usar as regras habituais, deixe a exclusão desligada. Ative-a para sortear cada face uma vez."
+  },
+  "lotto": {
+    "title": "Gerador de números de loteria 6/45",
+    "description": "Sorteie seis números diferentes de 1 a 45 e veja a combinação em ordem crescente.",
+    "how": "Inicie o sorteio para ver as seis bolas. Consulte as combinações recentes para comparar os resultados.",
+    "question": "Pode haver números repetidos na mesma combinação?",
+    "answer": "Cada combinação contém seis números distintos. O sorteio aleatório não prevê os números vencedores."
+  },
+  "cards": {
+    "title": "Número aleatório de 1 a 100",
+    "description": "Tire uma carta numerada de 1 a 100 para um sorteio, um exercício ou um jogo na aula.",
+    "how": "Vire uma carta para revelar o número. Para sortear bilhetes sem repetir, ative a exclusão antes de começar.",
+    "question": "O 1 e o 100 também podem sair?",
+    "answer": "Sim. Após tirar as 100 cartas sem repetição, reinicie a rodada para recuperar o baralho."
+  }
+}

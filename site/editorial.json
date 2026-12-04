@@ -1,0 +1,184 @@
+{
+  "ko": {
+    "how": "사용 방법",
+    "faq": "자주 묻는 질문",
+    "related": "관련 추첨 도구",
+    "skip": "본문으로 건너뛰기",
+    "noscript": "추첨을 시작하려면 JavaScript를 켜 주세요.",
+    "ad": "광고",
+    "analytics": "익명 방문 통계에 참여",
+    "email": "이메일로 문의",
+    "about": [
+      "픽미유 소개",
+      "픽미유는 가입 없이 룰렛, 이름 추첨, 숫자 뽑기를 할 수 있는 도구입니다. 수업의 발표 순서를 정하거나 친구들과 메뉴를 고를 때 사용하세요."
+    ],
+    "privacy": [
+      "개인정보처리방침",
+      "입력한 명단과 최근 결과는 이 브라우저에 저장됩니다. 사이트 데이터를 지우면 기록과 설정도 삭제됩니다. 페이지 제공 과정에서 호스팅 업체 Cloudflare가 접속 정보를 처리합니다. 선택형 방문 통계는 동의한 경우에만 페이지 경로와 유입 경로를 측정하며 명단을 전송하지 않습니다. 여기에서 언제든 동의를 변경할 수 있습니다."
+    ],
+    "terms": [
+      "이용약관",
+      "일상적인 선택과 게임을 위한 무료 도구입니다. 명단과 중복 제외 설정을 확인한 뒤 추첨하세요. 생성한 조합은 공식 복권 결과가 아니며 당첨을 보장하지 않습니다."
+    ],
+    "contact": [
+      "문의",
+      "오류나 접근성 문제를 알려주세요. 사용한 기능 주소, 브라우저, 재현 순서를 포함하고 참가자 이름은 빼 주세요. 이메일 버튼을 누르면 메일 앱이 열립니다."
+    ]
+  },
+  "en": {
+    "how": "How to use it",
+    "faq": "Common questions",
+    "related": "Related tools",
+    "skip": "Skip to content",
+    "noscript": "Enable JavaScript to start a draw.",
+    "ad": "Advertisement",
+    "analytics": "Allow anonymous visit statistics",
+    "email": "Contact by email",
+    "about": [
+      "About PickMeYou",
+      "PickMeYou offers free wheels, name draws and number games without an account. Use it to plan speaking turns in class or to choose lunch with friends."
+    ],
+    "privacy": [
+      "Privacy policy",
+      "Your lists and recent results stay in this browser. Clearing site data removes the history and settings. Cloudflare processes connection information to deliver the site. Optional analytics measure page visits and referrals only with your permission. Participant lists are never sent. Change your choice here at any time."
+    ],
+    "terms": [
+      "Terms of use",
+      "The tools are free for everyday decisions and games. Check the entries and repeat settings before drawing. Generated combinations are not official lottery results and cannot guarantee a prize."
+    ],
+    "contact": [
+      "Contact PickMeYou support",
+      "Report a problem or accessibility barrier. Include the tool URL, browser and steps to reproduce it. Leave out participant names. The email link opens your mail app."
+    ]
+  },
+  "ja": {
+    "how": "使い方",
+    "faq": "よくある質問",
+    "related": "関連ツール",
+    "skip": "本文へ移動",
+    "noscript": "抽選を始めるにはJavaScriptを有効にしてください。",
+    "ad": "広告",
+    "analytics": "匿名のアクセス統計に協力する",
+    "email": "メールで問い合わせる",
+    "about": [
+      "PickMeYouについて",
+      "登録なしでルーレット、名前抽選、数字ゲームを使えます。授業の発表順や友人とのランチ選びにご利用ください。"
+    ],
+    "privacy": [
+      "プライバシーポリシー",
+      "名簿と最近の結果は利用中のブラウザに保存されます。サイトデータを消去すると履歴と設定が消えます。配信のためCloudflareが接続情報を処理します。任意のアクセス統計は同意した場合のみ閲覧ページや参照元を計測し、名簿を送信しません。設定はここでいつでも変更できます。"
+    ],
+    "terms": [
+      "利用規約",
+      "日常の選択やゲームに無料で利用できます。抽選前に名簿と重複設定をご確認ください。番号の組み合わせは公式のくじの結果ではなく、当選を保証しません。"
+    ],
+    "contact": [
+      "お問い合わせ",
+      "不具合や使いにくい点をお知らせください。利用したページのURL、ブラウザ、操作手順を添え、参加者名は含めないでください。リンクからメールアプリが開きます。"
+    ]
+  },
+  "de": {
+    "how": "Anleitung",
+    "faq": "Häufige Fragen",
+    "related": "Weitere Werkzeuge",
+    "skip": "Zum Inhalt springen",
+    "noscript": "Aktiviere JavaScript, um eine Ziehung zu starten.",
+    "ad": "Anzeige",
+    "analytics": "Anonyme Besuchsstatistik erlauben",
+    "email": "E-Mail schreiben",
+    "about": [
+      "Über PickMeYou",
+      "Mit PickMeYou kannst du ohne Konto Glücksräder drehen, Namen auslosen und Zahlen ziehen. Bestimme die Reihenfolge für Referate oder wähle ein Mittagessen."
+    ],
+    "privacy": [
+      "Datenschutzerklärung",
+      "Listen und letzte Ergebnisse bleiben in diesem Browser. Beim Löschen der Websitedaten verschwinden Verlauf und Einstellungen. Cloudflare verarbeitet Verbindungsdaten für die Auslieferung. Die optionale Statistik erfasst Seitenaufrufe und Verweisquellen nur mit deiner Einwilligung. Namen werden nicht übermittelt. Hier kannst du deine Wahl jederzeit ändern."
+    ],
+    "terms": [
+      "Nutzungsbedingungen",
+      "Die Werkzeuge sind für alltägliche Entscheidungen und Spiele kostenlos. Prüfe vor der Ziehung die Liste und die Einstellung für Wiederholungen. Erzeugte Kombinationen sind keine amtlichen Lottoergebnisse und garantieren keinen Gewinn."
+    ],
+    "contact": [
+      "Kontakt",
+      "Melde Fehler oder Barrieren mit Seitenadresse, Browser und den nötigen Schritten. Lass Namen der Teilnehmenden weg. Der Link öffnet dein E-Mail-Programm."
+    ]
+  },
+  "es": {
+    "how": "Cómo usarlo",
+    "faq": "Preguntas frecuentes",
+    "related": "Herramientas relacionadas",
+    "skip": "Saltar al contenido",
+    "noscript": "Activa JavaScript para iniciar un sorteo.",
+    "ad": "Publicidad",
+    "analytics": "Permitir estadísticas anónimas de visitas",
+    "email": "Enviar un correo",
+    "about": [
+      "Acerca de PickMeYou",
+      "Usa ruletas y sorteos de nombres o números gratis y sin cuenta. Organiza los turnos de una clase o elige dónde comer con tus amigos."
+    ],
+    "privacy": [
+      "Política de privacidad",
+      "Las listas y los resultados recientes se guardan en este navegador. Borrar los datos del sitio elimina el historial y los ajustes. Cloudflare procesa datos de conexión para entregar el sitio. Las estadísticas opcionales miden páginas y referencias solo con tu permiso y no envían nombres de participantes. Puedes cambiar tu elección aquí."
+    ],
+    "terms": [
+      "Condiciones de uso",
+      "Estas herramientas son gratuitas para juegos y decisiones cotidianas. Revisa la lista y la opción de repeticiones antes del sorteo. Las combinaciones no son resultados oficiales de lotería ni garantizan premios."
+    ],
+    "contact": [
+      "Contacto",
+      "Comunica errores o problemas de accesibilidad. Incluye la dirección de la herramienta, el navegador y los pasos para reproducir el problema. Omite los nombres de participantes. El enlace abre tu aplicación de correo."
+    ]
+  },
+  "fr": {
+    "how": "Mode d’emploi",
+    "faq": "Questions fréquentes",
+    "related": "Outils associés",
+    "skip": "Aller au contenu",
+    "noscript": "Activez JavaScript pour lancer un tirage.",
+    "ad": "Publicité",
+    "analytics": "Autoriser les statistiques de visite anonymes",
+    "email": "Envoyer un e-mail",
+    "about": [
+      "À propos de PickMeYou",
+      "Utilisez gratuitement une roue, un tirage de prénoms ou des jeux de nombres sans créer de compte. Déterminez un ordre de passage en classe ou choisissez un déjeuner entre amis."
+    ],
+    "privacy": [
+      "Politique de confidentialité",
+      "Vos listes et résultats récents restent dans ce navigateur. Effacer les données du site supprime l’historique et les réglages. Cloudflare traite les données de connexion pour distribuer le site. Les statistiques facultatives mesurent les visites et leur provenance uniquement avec votre accord. Les listes de noms ne sont pas envoyées. Vous pouvez modifier votre choix ici."
+    ],
+    "terms": [
+      "Conditions d’utilisation",
+      "Les outils sont gratuits pour les jeux et les décisions du quotidien. Vérifiez les options et les règles de répétition avant le tirage. Les combinaisons ne sont pas des résultats officiels de loterie et ne garantissent aucun gain."
+    ],
+    "contact": [
+      "Contacter PickMeYou",
+      "Signalez une erreur ou un problème d’accessibilité. Indiquez l’adresse de l’outil, votre navigateur et les étapes suivies, sans inclure les noms des participants. Le lien ouvre votre messagerie."
+    ]
+  },
+  "pt": {
+    "how": "Como usar",
+    "faq": "Perguntas frequentes",
+    "related": "Ferramentas relacionadas",
+    "skip": "Ir para o conteúdo",
+    "noscript": "Ative o JavaScript para iniciar o sorteio.",
+    "ad": "Publicidade",
+    "analytics": "Permitir estatísticas anónimas de visitas",
+    "email": "Enviar um e-mail",
+    "about": [
+      "Sobre o PickMeYou",
+      "Use roletas, sorteios de nomes e jogos de números gratuitamente e sem conta. Organize apresentações na aula ou escolha o almoço com amigos."
+    ],
+    "privacy": [
+      "Política de privacidade",
+      "As listas e os resultados recentes ficam neste navegador. Ao limpar os dados do site, o histórico e as preferências são apagados. A Cloudflare trata dados de ligação para disponibilizar o site. As estatísticas opcionais medem visitas e referências apenas com a sua autorização. As listas de participantes não são enviadas. Pode alterar a escolha aqui."
+    ],
+    "terms": [
+      "Termos de utilização",
+      "As ferramentas são gratuitas para jogos e decisões do dia a dia. Confira a lista e as opções de repetição antes de sortear. As combinações não são resultados oficiais de loteria e não garantem prémios."
+    ],
+    "contact": [
+      "Contacto e apoio",
+      "Informe erros ou dificuldades de acesso. Inclua o endereço da ferramenta, o navegador e os passos que seguiu, sem nomes dos participantes. O link abre a aplicação de e-mail."
+    ]
+  }
+}

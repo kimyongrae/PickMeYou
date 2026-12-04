@@ -1,0 +1,76 @@
+import {games, information, languages, origin, pagePath} from './routes.js';
+import {messages} from '../messages.js';
+
+export const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const pictures = {roulette:'wheel',names:'ticket',dice:'dice',lotto:'lotto',cards:'cards'};
+const art = (name,size) => `<img src="/assets/clay/${name}.webp" width="${size}" height="${size}" alt="">`;
+export function render({lang,page,books,editorial,template,scripts,style,config}) {
+  const m = messages[lang], e = editorial[lang];
+  const tool = games.includes(page);
+  const number = ['dice','cards','lotto'].includes(page);
+  const mode = number ? 'numbers' : page;
+  const article = books[lang][page];
+  const [title,description] = tool ? [article.title,article.description] : e[page];
+  const path = id => pagePath(lang,id);
+  const absolute = origin + path(page);
+  const brand = lang === 'ko' ? '픽미유' : 'PickMeYou';
+  const fullTitle = title + ' · ' + brand;
+  const alt = Object.keys(languages).map(l => `<link rel="alternate" hreflang="${l}" href="${origin + pagePath(l,page)}">`).join('\n');
+  const schema = {'@context':'https://schema.org','@type':tool?'WebApplication':({about:'AboutPage',contact:'ContactPage'}[page] || 'WebPage'),
+    name:title,url:absolute,description,inLanguage:lang,isPartOf:{'@type':'WebSite',name:brand,url:origin+'/'},
+    ...(tool?{applicationCategory:'UtilitiesApplication',operatingSystem:'Web',browserRequirements:'JavaScript',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}:{})};
+  const head = `<title>${escape(fullTitle)}</title>
+<meta name="description" content="${escape(description)}">
+<link rel="canonical" href="${absolute}">
+${alt}
+<link rel="alternate" hreflang="x-default" href="${origin+pagePath('en',page)}">
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="PickMeYou">
+<meta property="og:type" content="website"><meta property="og:site_name" content="${brand}">
+<meta property="og:title" content="${escape(fullTitle)}"><meta property="og:description" content="${escape(description)}">
+<meta property="og:url" content="${absolute}"><meta property="og:image" content="${origin}/share/${pictures[page]||'wheel'}.png">
+<meta name="twitter:card" content="summary_large_image">
+${page==='roulette' ? '<meta name="naver-site-verification" content="067ce825069cbb3bf0c4831953c4faf6d871d135"><meta name="msvalidate.01" content="1B679955FB88C4882191A16103CA7FAA">' : ''}
+${config.google && page==='roulette' ? '<meta name="google-site-verification" content="'+escape(config.google)+'">' : ''}
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="${style}">
+${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></script>' : ''}
+<script type="module" src="${scripts.client}"></script>${tool ? '<script type="module" src="'+scripts[lang]+'"></script>' : ''}`;
+  const nav = ['roulette','names','numbers'].map(id=>`<a href="${path(id==='numbers'?'dice':id)}" data-mode="${id}" ${mode===id?'aria-current="page"':''}>${art(pictures[id]||'dice',24)}${m[id]}</a>`).join('');
+  const langLinks = Object.entries(languages).map(([l,name])=>`<option lang="${l}" value="${pagePath(l,page)}" ${l===lang?'selected':''}>${name}</option>`).join('');
+  const languageSelect = `<select id="language-select" aria-label="${m.language}">${langLinks}</select>`;
+  const links = games.filter(id=>id!==page).map(id=>`<a href="${path(id)}">${books[lang][id].title}</a>`).join('');
+  const infoLinks = information.map(id=>`<a href="${path(id)}">${e[id][0]}</a>`).join('');
+  const footer = `<footer class="page-footer"><nav aria-label="${brand}">${infoLinks}<a href="/rss.xml">RSS</a></nav>
+<noscript>${Object.entries(languages).map(([l,name])=>`<a lang="${l}" href="${pagePath(l,page)}">${name}</a>`).join(' · ')}</noscript></footer>`;
+  const related = `<section class="related"><h2>${e.related}</h2><nav>${links}</nav></section>`;
+  const historyButton = tool ? `<button type="button" id="history-button" class="history-button" aria-label="${m.history}"><i data-icon="history"></i><span>${m.history}</span></button>` : '';
+  const dialogs = tool ? `<dialog id="result-dialog" class="result-dialog"><div id="result-content"></div></dialog>
+<dialog id="history-dialog" class="history-dialog" aria-label="${m.history}"><div class="history-heading"><h2><i data-icon="history"></i>${m.history}</h2><button type="button" class="icon-button" data-close="history-dialog" aria-label="${m.close}"><i data-icon="x"></i></button></div><div id="history-content"></div></dialog>
+<div id="announcer" class="sr-only" role="status" aria-live="polite"></div>` : '';
+  const presetTitle = m[number?'gamePicker':page==='names'?'rosterPicker':'topicPicker'];
+  const panel = m[({roulette:'entries',names:'participants',dice:'faces',lotto:'combination',cards:'numberCards'})[page]];
+  const defaults = page==='roulette' ? ['pizza','burger','sushi','chicken','pasta','tteokbokki'].map(k=>m[k]) : page==='names'?['jimin','seoyeon','minjun','seojun','jiu','yujin'].map(k=>m[k]):[];
+  const numberRange='<p class="range-info">'+m.range+' <strong>'+({dice:'1–6',lotto:'1–45',cards:'1–100'})[page]+'</strong></p>';
+  const faces='<div class="face-options">'+[1,2,3,4,5,6].map(n=>'<div class="face-option"><span class="pip-tile" aria-hidden="true">'+n+'</span><small>'+m.face.replace('{n}',n)+'</small></div>').join('')+'</div>';
+  const recent='<div class="game-history"><h3>'+m[page==='lotto'?'recentSets':'recent']+'</h3><p>'+m.noHistory+'</p></div>';
+  const preview = defaults.length ? '<ul class="preview-list item-list">'+defaults.map(s=>'<li class="item-row"><span class="entry-art"></span>'+s+'</li>').join('')+'</ul><div class="add-row preview-add">'+m[page==='names'?'newName':'newEntry']+'</div>' : (page==='dice'?faces:'')+numberRange+recent;
+  const staticPresets=(number?['dice','lotto','cards']:page==='names'?['personal','group','team','speech']:['menu','cafe','choice']).map((id,i)=>{
+    const image=number||page==='names'?id:['burger','latte','yes'][i];
+    const tag=number?'a':'div',href=number?' href="'+path(id)+'"':'';
+    return '<'+tag+href+' class="preset-card"><span class="preset-picture">'+art(image,40)+'</span><span class="preset-copy"><strong>'+m[id]+'</strong></span></'+tag+'>';
+  }).join('');
+  const consent = page==='privacy'?`<label class="privacy-toggle"><input type="checkbox" id="allow-statistics">${e.analytics}</label>`:'';
+  const contact = page==='contact'?`<a class="contact-link" href="mailto:${config.contact}?subject=PickMeYou">${e.email}</a>`:'';
+  const ad = tool && config.ads ? `<aside class="ad-space" aria-label="${e.ad}"><small>${e.ad}</small><ins class="adsbygoogle" data-ad-client="${config.publisher}" data-ad-slot="${config.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`:'';
+  const workspace = tool ? `<h1 id="page-title" class="sr-only">${title}</h1>
+<div class="workspace"><section class="play-board" id="board" aria-labelledby="page-title" tabindex="-1" data-mode="${mode}" data-game="${number?page:''}">
+<div class="scenery" aria-hidden="true"><i class="cloud cloud-left"></i><i class="cloud cloud-right"></i><i class="hill hill-far"></i><i class="hill hill-near"></i></div>
+<div class="stage-art" id="stage-art">${art(pictures[page],150)}</div>
+<div class="play-controls"><button type="button" id="play" class="play-button" disabled>${m[({roulette:'spin',names:'pickName',dice:'roll',lotto:'drawSix',cards:'flip'})[page]]}</button><small class="keyboard-hint"></small></div>
+<noscript>${e.noscript}</noscript></section><section class="settings" id="settings" aria-label="${m.settings}"><div class="settings-heading"><div class="panel-title"><h2>${panel}</h2></div></div>${preview}<div class="round-options">${m[number?'excludeNumbers':'excludeEntries']}</div></section></div>
+<section class="presets" aria-labelledby="presets-title"><h2 id="presets-title"><i data-icon="layers"></i><span>${presetTitle}</span></h2><div class="preset-grid" id="preset-grid">${staticPresets}</div></section>
+<article class="tool-guide"><h2>${e.how}</h2><p>${description}</p><p>${article.how}</p><h2>${e.faq}</h2><details><summary>${article.question}</summary><p>${article.answer}</p></details></article>${related}${ad}` :
+`<article class="info-card"><h1 id="page-title">${title}</h1><p>${description}</p>${consent}${contact}</article>${related}`;
+  const fields={lang,page,mode,game:number?page:'',skip:e.skip,head,home:path('roulette'),homeLabel:m.home,brand:lang==='ko'?'픽미<b>유</b>':'PickMe<b>You</b>',tools:m.tools,nav,languageSelect,historyButton,content:workspace,footer,dialogs};
+  return template.replace(/\{\{(\w+)\}\}/g,(_,key)=>fields[key]);
+}

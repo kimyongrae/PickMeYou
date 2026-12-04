@@ -1,0 +1,37 @@
+{
+  "roulette": {
+    "title": "Random decision wheel",
+    "description": "Spin a wheel of your own choices to settle lunch plans, pick a drink or make a yes-or-no decision.",
+    "how": "Choose a theme or edit the entries, then spin. Each slot has the same chance on that spin.",
+    "question": "Can I avoid picking an option twice?",
+    "answer": "Turn on exclusion before spinning. Drawn values are left out for the rest of the round. Reset the round to include them again."
+  },
+  "names": {
+    "title": "Random name picker",
+    "description": "Pick a speaker, student or team from a list and keep separate rosters for different activities.",
+    "how": "Choose a roster, replace the sample names and draw. For a presentation order, enable exclusion before the first draw.",
+    "question": "How do I handle two people with the same name?",
+    "answer": "Add initials or a group, such as Alex R and Alex S. The exclusion setting tracks the text you enter."
+  },
+  "dice": {
+    "title": "Online dice roller",
+    "description": "Roll one six-sided die for a board game, a classroom activity or a tie-breaker.",
+    "how": "Press Roll to get a number from 1 to 6. Recent results show the previous rolls so you can compare turns.",
+    "question": "Can I roll the same number twice?",
+    "answer": "Yes. Leave exclusion off for a conventional die. Switch it on to draw each face once per round."
+  },
+  "lotto": {
+    "title": "6/45 lottery number generator",
+    "description": "Generate a sorted set of six distinct numbers from 1 to 45 and compare recent combinations.",
+    "how": "Start a draw and watch the six balls appear. Use the recent combinations list to check earlier sets.",
+    "question": "Can numbers repeat within a set?",
+    "answer": "Each set contains six different numbers. Random combinations cannot predict a winning ticket."
+  },
+  "cards": {
+    "title": "Random number picker from 1 to 100",
+    "description": "Draw one numbered card from 1 to 100 for a raffle, practice exercise or classroom game.",
+    "how": "Flip a card to reveal the number. Turn on exclusion before drawing if each ticket should come up only once.",
+    "question": "Are 1 and 100 both included?",
+    "answer": "Yes. Once all 100 cards have been drawn with exclusion on, reset the round to return them to the deck."
+  }
+}

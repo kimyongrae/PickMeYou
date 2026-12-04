@@ -1,0 +1,37 @@
+{
+  "roulette": {
+    "title": "Ruleta aleatoria de decisiones",
+    "description": "Gira una ruleta con tus opciones para elegir la comida, una bebida o una respuesta de sí o no.",
+    "how": "Elige un tema o escribe tus opciones y gira la ruleta. Todas las casillas tienen la misma probabilidad.",
+    "question": "¿Cómo evito que se repita una opción?",
+    "answer": "Activa la exclusión antes de girar. Reinicia la ronda para volver a incluir todas las opciones."
+  },
+  "names": {
+    "title": "Sorteo de nombres al azar",
+    "description": "Elige quién presenta o qué equipo empieza con listas separadas de personas y grupos.",
+    "how": "Elige una lista y sustituye los nombres de ejemplo. Para definir turnos, activa la exclusión antes del primer sorteo.",
+    "question": "¿Qué pasa si dos personas se llaman igual?",
+    "answer": "Añade una inicial o un grupo para distinguirlas. La exclusión usa el nombre tal como lo escribes."
+  },
+  "dice": {
+    "title": "Dado virtual de seis caras",
+    "description": "Lanza un dado para un juego de mesa, una actividad en clase o un desempate.",
+    "how": "Pulsa el botón para obtener un número del 1 al 6. Consulta los resultados recientes para comparar tiradas.",
+    "question": "¿Puede salir el mismo número dos veces?",
+    "answer": "Sí. Deja la exclusión desactivada para jugar con las reglas habituales o actívala para sacar cada cara una vez."
+  },
+  "lotto": {
+    "title": "Generador de números de lotería 6/45",
+    "description": "Genera seis números distintos del 1 al 45 y consulta la combinación ordenada de menor a mayor.",
+    "how": "Inicia el sorteo para ver aparecer las seis bolas. Compara las combinaciones en los resultados recientes.",
+    "question": "¿Puede repetirse un número en una combinación?",
+    "answer": "Los seis números son distintos. Las combinaciones aleatorias no predicen los números ganadores."
+  },
+  "cards": {
+    "title": "Número aleatorio del 1 al 100",
+    "description": "Saca una carta numerada del 1 al 100 para un sorteo, un ejercicio o un juego de clase.",
+    "how": "Dale la vuelta a una carta. Si usas números de boleto, activa la exclusión para que cada uno salga solo una vez.",
+    "question": "¿Pueden salir el 1 y el 100?",
+    "answer": "Sí. Al sacar las 100 cartas sin repetir, reinicia la ronda para recuperar toda la baraja."
+  }
+}

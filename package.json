@@ -1,0 +1,24 @@
+{
+  "name": "pickmeyou",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node site/build.mjs",
+    "test": "node --test site/check.test.mjs",
+    "predev": "npm run build",
+    "prestart": "npm run build",
+    "test:browser": "node site/browser-test.mjs",
+    "deploy": "npm run build && npm test && node site/deploy.mjs",
+    "test:a11y": "node site/accessibility.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "fast-xml-parser": "^5.12.1",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6"
+  }
+}

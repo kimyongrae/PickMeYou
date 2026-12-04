@@ -1,0 +1,37 @@
+{
+  "roulette": {
+    "title": "Zufälliges Glücksrad drehen",
+    "description": "Lass ein Glücksrad über das Mittagessen, ein Getränk oder eine Ja-Nein-Frage entscheiden.",
+    "how": "Wähle ein Thema oder bearbeite die Einträge und drehe das Rad. Jedes Feld hat dieselbe Chance.",
+    "question": "Wie vermeide ich doppelte Treffer?",
+    "answer": "Aktiviere vor dem Drehen den Ausschluss gezogener Einträge. Mit dem Zurücksetzen kommen alle wieder ins Spiel."
+  },
+  "names": {
+    "title": "Zufällige Namensauslosung",
+    "description": "Lose Personen für einen Vortrag oder Teams für die nächste Runde aus getrennten Listen aus.",
+    "how": "Wähle eine Liste und ersetze die Beispielnamen. Für eine Reihenfolge ohne Wiederholungen aktiviere vorab den Ausschluss.",
+    "question": "Was mache ich bei gleichen Namen?",
+    "answer": "Ergänze ein Kürzel wie Alex R und Alex S. Für den Ausschluss zählt der eingegebene Name."
+  },
+  "dice": {
+    "title": "Online-Würfel mit sechs Seiten",
+    "description": "Würfle für Brettspiele, Unterricht oder die Startreihenfolge mit einem sechsseitigen Würfel.",
+    "how": "Klicke auf Würfeln. Unter den letzten Ergebnissen kannst du deine Würfe von 1 bis 6 vergleichen.",
+    "question": "Kann dieselbe Zahl zweimal kommen?",
+    "answer": "Ja. Für normale Spielregeln bleibt der Ausschluss aus. Schalte ihn ein, um jede Seite einmal zu ziehen."
+  },
+  "lotto": {
+    "title": "Lottozahlen ziehen · 6 aus 45",
+    "description": "Erstelle eine aufsteigend sortierte Kombination aus sechs verschiedenen Zahlen zwischen 1 und 45.",
+    "how": "Starte die Ziehung und verfolge die sechs Kugeln. Die letzten Kombinationen stehen neben dem Spiel.",
+    "question": "Kann eine Zahl in einer Reihe doppelt sein?",
+    "answer": "Jede Reihe enthält sechs verschiedene Zahlen. Die zufällige Auswahl sagt keine Gewinnzahlen voraus."
+  },
+  "cards": {
+    "title": "Zufallszahl von 1 bis 100 ziehen",
+    "description": "Ziehe eine Zahlenkarte für Losnummern, Rechenübungen oder Spiele im Unterricht.",
+    "how": "Decke eine Karte auf. Soll jede Losnummer nur einmal erscheinen, aktiviere vorher den Ausschluss.",
+    "question": "Sind 1 und 100 eingeschlossen?",
+    "answer": "Ja. Wenn alle 100 Karten ohne Wiederholung gezogen wurden, kannst du den Stapel zurücksetzen."
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8fafd">
+  {{head}}
+</head>
+<body data-page="{{page}}" data-mode="{{mode}}" data-game="{{game}}">
+<a class="skip" href="#main">{{skip}}</a>
+<header class="app-header"><div class="header-inner">
+  <a class="brand" href="{{home}}" aria-label="{{homeLabel}}"><img src="/assets/clay/wheel.webp" width="39" height="39" alt=""><span>{{brand}}</span></a>
+  <nav class="main-nav" aria-label="{{tools}}">{{nav}}</nav>
+  <div class="header-actions">{{languageSelect}}{{historyButton}}</div>
+</div></header>
+<main class="main-shell" id="main" tabindex="-1">
+  {{content}}
+</main>
+{{footer}}
+{{dialogs}}
+</body>
+</html>

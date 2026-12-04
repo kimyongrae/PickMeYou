@@ -1,0 +1,51 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright-core';
+import {existsSync} from 'node:fs';
+import {games,languages,pagePath} from './routes.js';
+const baseURL=process.env.TEST_URL||'http://127.0.0.1:55336';
+const binary=[process.env.BROWSER_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium'].find(x=>x&&existsSync(x));
+const browser=await chromium.launch({executablePath:binary,headless:true});
+const errors=[],external=new Set();
+try {
+ const ctx=await browser.newContext({baseURL,reducedMotion:'reduce'});
+ ctx.on('page',page=>{page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})});
+ ctx.on('request',r=>{if(new URL(r.url()).origin!==new URL(baseURL).origin)external.add(r.url())});
+ const p=await ctx.newPage();
+ await p.addInitScript(()=>{window.lab={lcp:0,cls:0};new PerformanceObserver(list=>{for(const e of list.getEntries())window.lab.lcp=e.startTime}).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(list=>{for(const e of list.getEntries())if(!e.hadRecentInput)window.lab.cls+=e.value}).observe({type:'layout-shift',buffered:true})});
+ const metrics=[];
+ for(const [index,lang] of Object.keys(languages).entries()){
+  const width=[1440,360,768,320,390,1024,375][index];
+  await p.setViewportSize({width,height:850});
+  for(const game of games){
+   const response=await p.goto(pagePath(lang,game));assert.equal(response.status(),200);
+   await p.locator('#play:enabled').waitFor();
+   assert.equal(await p.locator('html').getAttribute('lang'),lang);
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+lang+'/'+game);
+   if(game==='roulette'){
+    await p.locator('#new-item').fill('Alex & Kim');
+    await p.locator('.add-button').click();
+    assert.ok(await p.locator('.item-input').evaluateAll(xs=>xs.some(x=>x.value==='Alex & Kim')));
+    const last=p.locator('.item-row').last();await last.locator('.drag').focus();await p.keyboard.press('ArrowUp');
+    await p.locator('.item-row').filter({has:p.locator('input[value="Alex & Kim"]')}).first().locator('.remove-item').click();
+   }
+   await p.locator('#play').click();
+   if(game==='roulette'||game==='names'){await p.locator('#result-dialog[open]').waitFor();assert.ok(await p.locator('#winner-value').textContent());await p.keyboard.press('Escape')}
+   else {await p.locator('.has-result').waitFor();const value=await p.locator('#number-outcome').innerText();assert.ok(value.match(/\d/));if(game==='lotto')assert.equal(new Set(await p.locator('.outcome-values .lotto-slot').allTextContents()).size,6)}
+   if(lang==='ko'||lang==='en')metrics.push({lang,game,...await p.evaluate(()=>window.lab)});
+  }
+ }
+ await p.selectOption('#language-select',pagePath('fr','cards'));await p.waitForURL('**/fr/cards');await p.locator('#play:enabled').waitFor();
+ await p.locator('#history-button').click();assert.ok((await p.locator('#history-content').innerText()).length);await p.keyboard.press('Escape');
+ await p.goto('/en/roulette');
+ await p.locator('[data-preset="2"]').click();
+ await p.locator('#no-repeat').check();
+ const winners=new Set();
+ for(let i=0;i<2;i++){
+  await p.locator('#play').click();await p.locator('#result-dialog[open]').waitFor();
+  winners.add(await p.locator('#winner-value').innerText());await p.keyboard.press('Escape');
+ }
+ assert.equal(winners.size,2);assert.equal(await p.locator('#play').isDisabled(),true);
+ await p.reload();await p.locator('#reset-round').click();assert.equal(await p.locator('#play').isEnabled(),true);
+ assert.equal(external.size,0,'Unexpected requests '+[...external]);assert.deepEqual(errors,[]);
+ console.log(JSON.stringify({draws:35,widths:[320,360,375,390,768,1024,1440],consoleErrors:errors.length,externalRequests:external.size,metrics}));
+}finally{await browser.close()}
