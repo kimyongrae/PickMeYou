@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
 import {existsSync} from 'node:fs';
 import {games,languages,pagePath} from './routes.js';
+import {checkAnalytics} from './analytics-test.mjs';
 const baseURL=process.env.TEST_URL||'http://127.0.0.1:55336';
 const binary=[process.env.BROWSER_PATH,'C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','/usr/bin/chromium'].find(x=>x&&existsSync(x));
 const browser=await chromium.launch({executablePath:binary,headless:true});
@@ -50,5 +51,8 @@ try {
   await p.goto(oldPath);await p.waitForURL('**'+newPath);await p.locator('#play:enabled').waitFor();
  }
  assert.equal(external.size,0,'Unexpected requests '+[...external]);assert.deepEqual(errors,[]);
+ await p.locator('#allow-statistics').check();
+ assert.equal(await p.locator('script[data-cf-beacon]').count(),0,'Local preview must not report production visits');
+ await checkAnalytics(browser,baseURL);
  console.log(JSON.stringify({draws:35,widths:[320,360,375,390,768,1024,1440],consoleErrors:errors.length,externalRequests:external.size,metrics}));
 }finally{await browser.close()}
