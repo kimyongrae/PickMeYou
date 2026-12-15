@@ -8,6 +8,8 @@ Node.js 22.12 이상에서 `npm ci`, `npm run build`, `npm test`를 순서대로
 
 ## 페이지와 업데이트
 
+`npm run edit:copy`를 실행하고 터미널에 표시된 `/edit-copy` 주소를 열면 사이트 문구를 수정할 수 있습니다. 언어와 화면을 선택하거나 문구를 검색하세요. 저장하면 `site/copy-overrides.json`에 수정 내용이 기록되고 로컬 미리보기가 갱신됩니다. 운영 사이트에 적용하려면 이 파일을 포함해 빌드하고 배포하세요.
+
 `site/routes.js`에 기능과 언어를 정의하고, `site/content/`에 기능 설명·사용법·FAQ를, `site/editorial.json`에 운영 페이지를 작성합니다. 빌드는 언어별 HTML, canonical, 상호 hreflang, 사이트맵, 공유 이미지와 robots를 함께 생성합니다.
 
 `/{언어}/{기능}`이 공유 및 색인 주소입니다. 루트는 한국어 초기 HTML과 소유권 메타 태그를 제공하고, 브라우저에서 저장된 언어나 기본 언어로 연결합니다. 예전 `/numbers?game=cards&lang=fr-CA` 링크는 `/fr/cards`로 연결됩니다. 참가자 이름을 URL이나 분석 이벤트에 넣지 않습니다.

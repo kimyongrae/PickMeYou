@@ -35,6 +35,8 @@ if (isNumber) save('number-game', game);
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 }
+
+const th = (key, values) => escapeHTML(t(key, values));
 function makeEntries(values) {
   return values.map((label, index) => ({ label, builtIn: true, color: palette[index % palette.length] }));
 }
@@ -114,12 +116,12 @@ function renderRoster() {
   const eligible = eligibleEntries();
   const preview = eligible.slice(0,3).map(entry => '<span>' + escapeHTML(entryText(entry)) + '</span>').join('');
   const extra = eligible.length > 3 ? '<small>+' + (eligible.length - 3) + '</small>' : '';
-  $('#stage-art').innerHTML = `<div class="roster-scene roster-${theme}"><div class="roster-object"><div class="roster-illustration">${artwork(theme)}</div><strong id="scene-value">${t(rosterActions[theme])}</strong></div><div class="roster-tags">${preview}${extra}</div></div>`;
+  $('#stage-art').innerHTML = `<div class="roster-scene roster-${theme}"><div class="roster-object"><div class="roster-illustration">${artwork(theme)}</div><strong id="scene-value">${th(rosterActions[theme])}</strong></div><div class="roster-tags">${preview}${extra}</div></div>`;
 }
 function renderScene() {
   const art = $('#stage-art');
   if (mode === 'roulette') {
-    art.innerHTML = `<canvas class="wheel-canvas" role="img" aria-label="${t('roulette')}"></canvas>`;
+    art.innerHTML = `<canvas class="wheel-canvas" role="img" aria-label="${th('roulette')}"></canvas>`;
     new ResizeObserver(paintWheel).observe(art);
     paintWheel();
   } else if (mode === 'names') {
@@ -150,45 +152,45 @@ function rowHTML(entry, index) {
   const label = escapeHTML(entryText(entry));
   return `<div class="item-row" data-drawn="${isDrawn(entry.label)}" data-index="${index}">
     <span class="entry-art" style="--swatch:${entry.color}" aria-hidden="true">${entryArt(entry)}</span>
-    <input class="item-input" aria-label="${t('entryN', { n: index + 1 })}" maxlength="80" value="${label}">
-    <button type="button" class="drag" aria-label="${t('reorder', { name: label })}" title="${t('dragHelp')}">${icon('grip')}</button>
-    <button type="button" class="remove-item" aria-label="${t('removeName', { name: label })}" title="${t('remove')}">${icon('x')}</button></div>`;
+    <input class="item-input" aria-label="${th('entryN', { n: index + 1 })}" maxlength="80" value="${label}">
+    <button type="button" class="drag" aria-label="${th('reorder', { name: entryText(entry) })}" title="${th('dragHelp')}">${icon('grip')}</button>
+    <button type="button" class="remove-item" aria-label="${th('removeName', { name: entryText(entry) })}" title="${th('remove')}">${icon('x')}</button></div>`;
 }
 function renderSettings() {
-  const count = isNumber ? '' : `<span class="count" aria-label="${t('count', { n: state.entries.length })}">${state.entries.length}</span>`;
+  const count = isNumber ? '' : `<span class="count" aria-label="${th('count', { n: state.entries.length })}">${state.entries.length}</span>`;
   const roster = mode === 'names' && state.theme !== 'personal' ? state.theme : null;
   const panel = roster ? t(roster) : config.panel;
   const placeholder = roster ? t({ group: 'newGroup', team: 'newTeam', speech: 'newSpeaker' }[roster]) : config.placeholder;
-  const action = isNumber ? '' : `<button type="button" id="shuffle" class="text-button">${icon('shuffle')}${t('shuffle')}</button>`;
-  const heading = `<div class="settings-heading"><div class="panel-title"><h2>${panel}</h2>${count}</div>${action}</div>`;
+  const action = isNumber ? '' : `<button type="button" id="shuffle" class="text-button">${icon('shuffle')}${th('shuffle')}</button>`;
+  const heading = `<div class="settings-heading"><div class="panel-title"><h2>${escapeHTML(panel)}</h2>${count}</div>${action}</div>`;
   if (isNumber) {
     const recent = read('history', []).filter(record => record.game === game).slice(0, 3);
     const records = recent.map(record => `<li><strong>${escapeHTML(entryText(record))}</strong><time>${new Date(record.time).toLocaleTimeString(locale, {hour:'2-digit', minute:'2-digit'})}</time></li>`).join('');
-    const history = `<div class="game-history"><h3>${t(game === 'lotto' ? 'recentSets' : 'recent')}</h3>${records ? '<ol>' + records + '</ol>' : '<p>' + t('noHistory') + '</p>'}</div>`;
+    const history = `<div class="game-history"><h3>${th(game === 'lotto' ? 'recentSets' : 'recent')}</h3>${records ? '<ol>' + records + '</ol>' : '<p>' + th('noHistory') + '</p>'}</div>`;
     let controls;
     if (game === 'dice') {
       const faces = [1,2,3,4,5,6].map(n => {
-        return `<div class="face-option" data-drawn="${isDrawn(n)}" aria-label="${t('face', { n })}"><span class="pip-tile" aria-hidden="true">${pips(n)}</span><small>${t('face', { n })}</small></div>`;
+        return `<div class="face-option" data-drawn="${isDrawn(n)}" aria-label="${th('face', { n })}"><span class="pip-tile" aria-hidden="true">${pips(n)}</span><small>${th('face', { n })}</small></div>`;
       }).join('');
-      controls = '<div class="face-options">' + faces + '</div><p class="range-info">' + t('availableFaces') + ' <strong>' + remaining() + '</strong></p>' + history;
+      controls = '<div class="face-options">' + faces + '</div><p class="range-info">' + th('availableFaces') + ' <strong>' + remaining() + '</strong></p>' + history;
     } else if (game === 'lotto') {
-      controls = `<dl class="lotto-rules"><div><dt>${t('range')}</dt><dd>1 – 45</dd></div><div><dt>${t('perDraw')}</dt><dd>${t('sixUnique')}</dd></div></dl>` + history;
+      controls = `<dl class="lotto-rules"><div><dt>${th('range')}</dt><dd>1 – 45</dd></div><div><dt>${th('perDraw')}</dt><dd>${th('sixUnique')}</dd></div></dl>` + history;
     } else {
-      controls = `<p class="range-info">${t('range')} <strong>${state.min} ~ ${state.max}</strong></p>` + history;
+      controls = `<p class="range-info">${th('range')} <strong>${state.min} ~ ${state.max}</strong></p>` + history;
     }
     $('#settings').innerHTML = heading + controls;
   } else {
-    const rows = state.entries.map(rowHTML).join('') || '<p class="empty-list">' + t('emptyList') + '</p>';
-    $('#settings').innerHTML = heading + `<div class="item-list">${rows}</div><form class="add-row"><input id="new-item" aria-label="${placeholder}" placeholder="${placeholder}" maxlength="80" required autocomplete="off"><button type="submit" class="add-button">${icon('plus')}${t('add')}</button></form>`;
+    const rows = state.entries.map(rowHTML).join('') || '<p class="empty-list">' + th('emptyList') + '</p>';
+    $('#settings').innerHTML = heading + `<div class="item-list">${rows}</div><form class="add-row"><input id="new-item" aria-label="${escapeHTML(placeholder)}" placeholder="${escapeHTML(placeholder)}" maxlength="80" required autocomplete="off"><button type="submit" class="add-button">${icon('plus')}${th('add')}</button></form>`;
   }
   settings.insertAdjacentHTML('beforeend', '<div class="round-options" id="round-options"></div>');
   renderRoundOptions();
 }
 function renderRoundOptions() {
   const container = $('#round-options');
-  container.innerHTML = `<label><input type="checkbox" id="no-repeat" ${round.enabled ? 'checked' : ''}>${t(isNumber ? 'excludeNumbers' : 'excludeEntries')}</label>
-    ${round.enabled ? '<span class="remaining">' + t('remaining', { n: remaining().toLocaleString(locale) }) + '</span>' : ''}
-    ${round.enabled && round.drawn.size ? '<button type="button" class="text-button" id="reset-round">' + t('reset') + '</button>' : ''}`;
+  container.innerHTML = `<label><input type="checkbox" id="no-repeat" ${round.enabled ? 'checked' : ''}>${th(isNumber ? 'excludeNumbers' : 'excludeEntries')}</label>
+    ${round.enabled ? '<span class="remaining">' + th('remaining', { n: remaining().toLocaleString(locale) }) + '</span>' : ''}
+    ${round.enabled && round.drawn.size ? '<button type="button" class="text-button" id="reset-round">' + th('reset') + '</button>' : ''}`;
 }
 function selectedPreset(preset) {
   return state.entries.length === preset.values.length && state.entries.every((entry, i) => entry.label === preset.values[i]);
@@ -196,7 +198,7 @@ function selectedPreset(preset) {
 function renderPresets() {
   if (isNumber) {
     $('#preset-grid').innerHTML = Object.entries(games).map(([key, item]) =>
-      `<a class="preset-card game-link" href="${localLink('/numbers?game=' + key)}" ${game === key ? 'aria-current="page"' : ''}><span class="preset-picture" aria-hidden="true">${artwork(key)}</span><span class="preset-copy"><strong>${item.title}</strong><small>${item.detail}</small></span>${game === key ? icon('check', 'preset-action') : ''}</a>`
+      `<a class="preset-card game-link" href="${localLink('/numbers?game=' + key)}" ${game === key ? 'aria-current="page"' : ''}><span class="preset-picture" aria-hidden="true">${artwork(key)}</span><span class="preset-copy"><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.detail)}</small></span>${game === key ? icon('check', 'preset-action') : ''}</a>`
     ).join('');
     return;
   }
@@ -208,16 +210,16 @@ function renderPresets() {
   $('#preset-grid').innerHTML = presets[mode].map((preset, i) => {
     const selected = mode === 'names' ? state.theme === preset.theme : selectedPreset(preset);
     const countKey = { personal: 'peopleCount', group: 'groupCount', team: 'teamCount', speech: 'peopleCount' };
-    const detail = t(countKey[preset.theme] || 'count', { n: mode === 'names' ? state.rosters[preset.theme].length : preset.values.length });
+    const detail = th(countKey[preset.theme] || 'count', { n: mode === 'names' ? state.rosters[preset.theme].length : preset.values.length });
     const picture = artwork(preset.theme || ['햄버거','카페라테','YES'][i]);
-    return `<button class="preset-card" type="button" data-preset="${i}" aria-pressed="${selected}"><span class="preset-picture" aria-hidden="true">${picture}</span><span class="preset-copy"><strong>${preset.title}</strong><small>${detail}</small></span>${icon(selected ? 'check' : 'addCircle', 'preset-action')}</button>`;
+    return `<button class="preset-card" type="button" data-preset="${i}" aria-pressed="${selected}"><span class="preset-picture" aria-hidden="true">${picture}</span><span class="preset-copy"><strong>${escapeHTML(preset.title)}</strong><small>${detail}</small></span>${icon(selected ? 'check' : 'addCircle', 'preset-action')}</button>`;
   }).join('');
 }
 function updatePlay() {
   const ready = remaining() >= (game === 'lotto' ? 6 : 1);
   $('#play').disabled = busy || !ready;
   const action = mode === 'names' ? t(rosterActions[state.theme]) : config.play;
-  $('#play').innerHTML = icon('play') + (busy ? config.busy + '…' : action);
+  $('#play').innerHTML = icon('play') + escapeHTML(busy ? config.busy + '…' : action);
   if (!ready && round.enabled && round.drawn.size) {
     $('#play').textContent = t(game === 'lotto' ? 'tooFew' : 'allDrawn');
   }
@@ -387,18 +389,18 @@ function showResult(entry) {
   const drawing = mode === 'names' ? artwork(theme) : artwork(entry.label) || artwork('star');
   const left = remaining();
   $('#result-content').innerHTML = `<div class="winner-sheet">
-    <button class="icon-button close-result" type="button" data-close="result-dialog" aria-label="${t('close')}">${icon('x')}</button>
+    <button class="icon-button close-result" type="button" data-close="result-dialog" aria-label="${th('close')}">${icon('x')}</button>
     <div class="winner-poster" data-theme="${theme}">
       <div class="winner-medal" aria-hidden="true">${drawing}</div>
       <div class="winner-text">
-        <p class="winner-caption">${t(titles[theme])}</p>
+        <p class="winner-caption">${th(titles[theme])}</p>
         <h2 class="result-value" id="winner-value">${escapeHTML(label)}</h2>
-        ${round.enabled ? '<p class="winner-remaining">' + t('remaining', { n: left.toLocaleString(locale) }) + '</p>' : ''}
+        ${round.enabled ? '<p class="winner-remaining">' + th('remaining', { n: left.toLocaleString(locale) }) + '</p>' : ''}
       </div>
     </div>
     <div class="dialog-actions">
-      <button type="button" class="dialog-secondary" data-close="result-dialog">${t('ok')}</button>
-      ${left ? '<button type="button" class="dialog-primary" id="draw-again">' + icon('play') + t(mode === 'roulette' ? 'spinAgain' : 'drawAgain') + '</button>' : ''}
+      <button type="button" class="dialog-secondary" data-close="result-dialog">${th('ok')}</button>
+      ${left ? '<button type="button" class="dialog-primary" id="draw-again">' + icon('play') + th(mode === 'roulette' ? 'spinAgain' : 'drawAgain') + '</button>' : ''}
     </div>
   </div>`;
   const dialog = $('#result-dialog');
@@ -488,8 +490,8 @@ function startNumberDraw() {
     const label = values.join(' · ');
     if (game === 'cards') stack.querySelector('.departing-card')?.remove();
     const numberResult = game === 'lotto' ? lottoSlots(values)
-      : '<strong>' + t(game === 'dice' ? 'rolled' : 'cardN', { n: value }) + '</strong>';
-    outcome.innerHTML = '<span class="outcome-caption">' + t('result') + '</span><div class="outcome-values">' + numberResult + '</div>';
+      : '<strong>' + th(game === 'dice' ? 'rolled' : 'cardN', { n: value }) + '</strong>';
+    outcome.innerHTML = '<span class="outcome-caption">' + th('result') + '</span><div class="outcome-values">' + numberResult + '</div>';
     rememberWinners(values);
     recordResult(label);
     renderSettings();
@@ -573,8 +575,8 @@ function showHistory() {
   const history = read('history', []);
   const format = new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   $('#history-content').innerHTML = history.length
-    ? '<ul class="history-list">' + history.map(record => `<li><span class="history-symbol" aria-hidden="true">${artwork(record.game) || artwork(record.mode === 'names' ? record.theme || 'personal' : record.label) || artwork('star')}</span><div><strong>${escapeHTML(entryText(record))}</strong><small>${games[record.game]?.title || modes[record.mode]?.title || t('result')}</small></div><time>${format.format(record.time)}</time></li>`).join('') + '</ul>'
-    : '<div class="empty-history">' + icon('history') + t('noHistory') + '</div>';
+    ? '<ul class="history-list">' + history.map(record => `<li><span class="history-symbol" aria-hidden="true">${artwork(record.game) || artwork(record.mode === 'names' ? record.theme || 'personal' : record.label) || artwork('star')}</span><div><strong>${escapeHTML(entryText(record))}</strong><small>${escapeHTML(games[record.game]?.title || modes[record.mode]?.title || t('result'))}</small></div><time>${format.format(record.time)}</time></li>`).join('') + '</ul>'
+    : '<div class="empty-history">' + icon('history') + th('noHistory') + '</div>';
   $('#history-dialog').setAttribute('aria-label', t('history'));
   $('#history-dialog').showModal();
 }
@@ -606,7 +608,8 @@ document.body.dataset.mode = mode;
 if (isNumber) $('#board').dataset.game = game;
 $('#presets-title span').textContent = t(isNumber ? 'gamePicker' : mode === 'names' ? 'rosterPicker' : 'topicPicker');
 $('#board').dataset.mode = mode;
-$('.keyboard-hint').innerHTML = t(mode === 'roulette' ? 'shortcutSpin' : 'shortcutDraw', { key: '<kbd>' + t('space') + '</kbd>' });
+$('.keyboard-hint').innerHTML = th(mode === 'roulette' ? 'shortcutSpin' : 'shortcutDraw', { key: '{key}' })
+  .replace('{key}', () => '<kbd>' + th('space') + '</kbd>');
 renderSettings();
 renderScene();
 renderPresets();

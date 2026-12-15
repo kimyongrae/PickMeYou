@@ -1,16 +1,20 @@
 import {games, information, languages, origin, pagePath} from './routes.js';
-import {messages} from '../messages.js';
 
 export const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const pictures = {roulette:'wheel',names:'ticket',dice:'dice',lotto:'lotto',cards:'cards'};
 const art = (name,size) => `<img src="/assets/clay/${name}.webp" width="${size}" height="${size}" alt="">`;
-export function render({lang,page,books,editorial,template,scripts,style,config}) {
-  const m = messages[lang], e = editorial[lang];
+function escapeCopy(copy) {
+  return Object.fromEntries(Object.entries(copy).map(([key,value]) => [
+    key, Array.isArray(value) ? value.map(escape) : escape(value),
+  ]));
+}
+export function render({lang,page,books,editorial,messages,template,scripts,style,config}) {
+  const m = escapeCopy(messages[lang]), e = escapeCopy(editorial[lang]);
   const tool = games.includes(page);
   const number = ['dice','cards','lotto'].includes(page);
   const mode = number ? 'numbers' : page;
   const article = books[lang][page];
-  const [title,description] = tool ? [article.title,article.description] : e[page];
+  const [title,description] = tool ? [article.title,article.description] : editorial[lang][page];
   const path = id => pagePath(lang,id);
   const absolute = origin + path(page);
   const brand = lang === 'ko' ? '픽미유' : 'PickMeYou';
@@ -60,15 +64,15 @@ ${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></scrip
   const privacyContact = page==='privacy'?`<p>${e.privacyContact} · <a class="contact-link" href="mailto:${config.contact}">${config.contact}</a></p>`:'';
   const contact = page==='contact'?`<a class="contact-link" href="mailto:${config.contact}?subject=PickMeYou">${e.email}</a>`:'';
   const ad = tool && config.ads ? `<aside class="ad-space" aria-label="${e.ad}"><small>${e.ad}</small><ins class="adsbygoogle" data-ad-client="${config.publisher}" data-ad-slot="${config.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`:'';
-  const workspace = tool ? `<h1 id="page-title" class="sr-only">${title}</h1>
+  const workspace = tool ? `<h1 id="page-title" class="sr-only">${escape(title)}</h1>
 <div class="workspace"><section class="play-board" id="board" aria-labelledby="page-title" tabindex="-1" data-mode="${mode}" data-game="${number?page:''}">
 <div class="scenery" aria-hidden="true"><i class="cloud cloud-left"></i><i class="cloud cloud-right"></i><i class="hill hill-far"></i><i class="hill hill-near"></i></div>
 <div class="stage-art" id="stage-art">${art(pictures[page],150)}</div>
 <div class="play-controls"><button type="button" id="play" class="play-button" disabled>${m[({roulette:'spin',names:'pickName',dice:'roll',lotto:'drawSix',cards:'flip'})[page]]}</button><small class="keyboard-hint"></small></div>
 <noscript>${e.noscript}</noscript></section><section class="settings" id="settings" aria-label="${m.settings}"><div class="settings-heading"><div class="panel-title"><h2>${panel}</h2></div></div>${preview}<div class="round-options">${m[number?'excludeNumbers':'excludeEntries']}</div></section></div>
 <section class="presets" aria-labelledby="presets-title"><h2 id="presets-title"><i data-icon="layers"></i><span>${presetTitle}</span></h2><div class="preset-grid" id="preset-grid">${staticPresets}</div></section>
-<article class="tool-guide"><h2>${e.how}</h2><p>${description}</p><p>${article.how}</p><h2>${e.faq}</h2><details><summary>${article.question}</summary><p>${article.answer}</p></details></article>${ad}` :
-`<article class="info-card"><h1 id="page-title">${title}</h1><p>${description}</p>${page==='privacy'?consent:''}${privacyContact}${contact}</article>`;
+<article class="tool-guide"><h2>${e.how}</h2><p>${escape(description)}</p><p>${escape(article.how)}</p><h2>${e.faq}</h2><details><summary>${escape(article.question)}</summary><p>${escape(article.answer)}</p></details></article>${ad}` :
+`<article class="info-card"><h1 id="page-title">${escape(title)}</h1><p>${escape(description)}</p>${page==='privacy'?consent:''}${privacyContact}${contact}</article>`;
   const fields={lang,page,mode,game:number?page:'',skip:e.skip,head,home:path('roulette'),homeLabel:m.home,brand:lang==='ko'?'픽미<b>유</b>':'PickMe<b>You</b>',tools:m.tools,nav,languageSelect,historyButton,content:workspace,footer,dialogs};
   return template.replace(/\{\{(\w+)\}\}/g,(_,key)=>fields[key]);
 }

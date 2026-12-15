@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
+    "edit:copy": "node server.mjs --edit-copy",
+    "preedit:copy": "npm run build",
     "start": "node server.mjs",
     "build": "node site/build.mjs",
     "test": "node --test site/check.test.mjs",

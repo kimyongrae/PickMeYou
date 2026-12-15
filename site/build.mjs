@@ -4,11 +4,13 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import sharp from 'sharp';
 import {origin,languages,pages,pagePath} from './routes.js';
-import {messages,builtIns,europeanPortuguese} from '../messages.js';
+import {builtIns} from '../messages.js';
 import {render} from './render.mjs';
+import {loadCopy,readOverrides} from './copy.mjs';
 
 const project=fileURLToPath(new URL('../',import.meta.url));
 process.chdir(project);
+const {data:{pages:books,editorial,interface:messages}}=await loadCopy(await readOverrides(process.env.PICKMEYOU_COPY_FILE));
 const out=resolve(project,'dist');
 await rm(out,{recursive:true,force:true});
 await mkdir(join(out,'static'),{recursive:true});
@@ -19,9 +21,7 @@ async function put(path,body){
 }
 const read = file=>readFile(file,'utf8');
 const template=await read('index.html');
-const editorial=JSON.parse(await read('site/editorial.json'));
 const codes=Object.keys(languages);
-const books=Object.fromEntries(await Promise.all(codes.map(async l=>[l,JSON.parse(await read('site/content/'+l+'.json'))])));
 const publisher=process.env.ADSENSE_CLIENT||'',slot=process.env.ADSENSE_SLOT||'',cmp=process.env.CMP_SCRIPT_URL||'';
 const ads=Boolean(publisher||slot||cmp);
 if(ads && (!/^ca-pub-\d{16}$/.test(publisher)||!/^\d+$/.test(slot)||!/^https:\/\//.test(cmp))) throw Error('Provide a valid publisher ID, slot and certified CMP script URL together.');
@@ -36,7 +36,7 @@ async function bundle(entry,name,define={}){
 const style=await bundle('style.css','site');
 scripts.client=await bundle('site/client.js','client');
 for(const lang of codes){
- scripts[lang]=await bundle('app.js','game-'+lang,{PAGE_LANGUAGE:JSON.stringify(lang),PAGE_MESSAGES:JSON.stringify(messages[lang]),PT_VARIANTS:JSON.stringify(lang==='pt'?europeanPortuguese:{}),ENTRY_KEYS:JSON.stringify([...builtIns])});
+ scripts[lang]=await bundle('app.js','game-'+lang,{PAGE_LANGUAGE:JSON.stringify(lang),PAGE_MESSAGES:JSON.stringify(messages[lang]),PT_VARIANTS:JSON.stringify(lang==='pt'?messages['pt-PT']:{}),ENTRY_KEYS:JSON.stringify([...builtIns])});
 }
 await mkdir(join(out,'assets/clay'),{recursive:true});
 for(const file of await readdir('assets/clay')){
@@ -55,7 +55,7 @@ for(const lang of codes){
  const entries=[];
  for(const page of pages){
    const path=pagePath(lang,page);
-   await put(path==='/'?'index.html':path.slice(1)+'.html',render({lang,page,books,editorial,template,scripts,style,config}));
+   await put(path==='/'?'index.html':path.slice(1)+'.html',render({lang,page,books,editorial,messages,template,scripts,style,config}));
    entries.push('<url><loc>'+origin+path+'</loc>'+[...codes,'x-default'].map(l=>`<xhtml:link rel="alternate" hreflang="${l}" href="${origin+pagePath(l==='x-default'?'en':l,page)}"/>`).join('')+'</url>');
  }
  await put('sitemap-'+lang+'.xml',xml+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+entries.join('\n')+'</urlset>');

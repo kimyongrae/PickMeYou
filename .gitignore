@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .test-results/
+site/.copy-*.json
 .env
 .env.*
 !.env.example

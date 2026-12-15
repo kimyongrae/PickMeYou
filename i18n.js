@@ -1,7 +1,9 @@
 import { pagePath } from './site/routes.js';
 
 // The static build supplies only the active language and the built-in entry keys.
-export const locale = navigator.languages.find(tag => tag.toLowerCase().startsWith(PAGE_LANGUAGE + '-')) || PAGE_LANGUAGE;
+export const locale = document.documentElement.dataset.previewLocale
+  || navigator.languages.find(tag => tag.toLowerCase().startsWith(PAGE_LANGUAGE + '-'))
+  || PAGE_LANGUAGE;
 const strings = locale.toLowerCase() === 'pt-pt' ? { ...PAGE_MESSAGES, ...PT_VARIANTS } : PAGE_MESSAGES;
 const entries = new Map(ENTRY_KEYS);
 export function t(key, values = {}) {
