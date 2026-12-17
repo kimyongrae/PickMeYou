@@ -1,111 +1,70 @@
-import { palette } from './palette.js';
-
 const tau = 2 * Math.PI;
-const paper = '#fffcf4';
 
-function circle(ctx, x, y, radius, fill, stroke, width = 1) {
+function circle(ctx, x, y, radius, fill) {
   ctx.beginPath();
   ctx.arc(x, y, radius, 0, tau);
   ctx.fillStyle = fill;
   ctx.fill();
-  if (stroke) {
-    ctx.lineWidth = width;
-    ctx.strokeStyle = stroke;
-    ctx.stroke();
-  }
 }
 
-function stand(ctx) {
-  ctx.save();
-  ctx.translate(220, 402);
-  ctx.scale(1, .095);
-  const shadow = ctx.createRadialGradient(0, 0, 6, 0, 0, 100);
-  shadow.addColorStop(0, '#60523f45');
-  shadow.addColorStop(1, '#60523f00');
-  circle(ctx, 0, 0, 100, shadow);
-  ctx.restore();
-
-  const enamel = ctx.createLinearGradient(183, 358, 255, 398);
-  enamel.addColorStop(0, '#708f89');
-  enamel.addColorStop(.46, '#d1dfce');
-  enamel.addColorStop(1, '#7c9d92');
-  ctx.beginPath();
-  ctx.moveTo(197, 350);
-  ctx.lineTo(243, 350);
-  ctx.quadraticCurveTo(239, 378, 257, 388);
-  ctx.lineTo(183, 388);
-  ctx.quadraticCurveTo(201, 377, 197, 350);
-  ctx.fillStyle = enamel;
-  ctx.fill();
-
-  const foot = ctx.createLinearGradient(0, 383, 0, 401);
-  foot.addColorStop(0, '#e3ebd9');
-  foot.addColorStop(.32, '#b9cec1');
-  foot.addColorStop(.75, '#97b4a6');
-  foot.addColorStop(1, '#749487');
-  ctx.beginPath();
-  ctx.roundRect(152, 384, 136, 16, 8);
-  ctx.fillStyle = foot;
-  ctx.fill();
+function glaze(ctx, top, bottom, ...colors) {
+  const fill = ctx.createLinearGradient(0, top, 0, bottom);
+  colors.forEach((color, i) => fill.addColorStop(i / (colors.length - 1), color));
+  return fill;
 }
 
 function rim(ctx) {
-  const edge = ctx.createLinearGradient(-90, -140, 80, 185);
-  edge.addColorStop(0, '#f9e7c6');
-  edge.addColorStop(1, '#b79d7e');
-  circle(ctx, 0, 4, 185, edge);
-  const glaze = ctx.createLinearGradient(-94, -150, 72, 183);
-  glaze.addColorStop(0, '#fffcf2');
-  glaze.addColorStop(.53, '#fff2d9');
-  glaze.addColorStop(1, '#e3cba7');
-  circle(ctx, 0, 0, 184, glaze, '#e1cdae', 1);
-  circle(ctx, 0, 0, 169, '#cdb99d');
-  circle(ctx, 0, 0, 167, paper);
-
-  // Recessed brass markers sit in the stationary enamel surround.
+  circle(ctx, 0, 5, 197, '#5733bb');
+  circle(ctx, 0, 0, 197, glaze(ctx, -197, 197, '#bdacff', '#8966fa', '#6640d9'));
+  circle(ctx, 0, 1, 194, glaze(ctx, -193, 193, '#9875ff', '#8155f1', '#7852ed'));
+  circle(ctx, 0, 0, 181, '#6541ce');
+  circle(ctx, 0, 1, 179, '#fff');
   for (let i = 0; i < 24; i++) {
-    ctx.save();
-    ctx.rotate(i * tau / 24);
-    ctx.beginPath();
-    ctx.roundRect(-1.4, -179.7, 2.8, i % 3 === 0 ? 7 : 4.4, 1.4);
-    ctx.fillStyle = i % 3 === 0 ? '#bd9670' : '#d8bf9c';
-    ctx.fill();
-    ctx.restore();
+    const x = 188 * Math.cos(i * tau / 24);
+    const y = 188 * Math.sin(i * tau / 24);
+    circle(ctx, x, y + 1, 3.7, '#5931bb');
+    circle(ctx, x, y, 3.6, '#fffbea');
   }
 }
 
 function pointer(ctx) {
-  // The rounded nose stays on the selection line at three o'clock.
   ctx.save();
+  ctx.translate(220, 25);
   ctx.beginPath();
-  ctx.moveTo(371, 197);
-  ctx.quadraticCurveTo(371, 195, 376, 192);
-  ctx.lineTo(401, 179);
-  ctx.bezierCurveTo(415, 172, 426, 182, 426, 197);
-  ctx.bezierCurveTo(426, 212, 415, 221, 401, 215);
-  ctx.lineTo(376, 202);
-  ctx.quadraticCurveTo(371, 199, 371, 197);
-  const glaze = ctx.createLinearGradient(394, 178, 406, 217);
-  glaze.addColorStop(0, '#ffa987');
-  glaze.addColorStop(.48, '#ed876b');
-  glaze.addColorStop(1, '#c86256');
-  ctx.fillStyle = glaze;
-  ctx.shadowColor = '#805b4544';
+  ctx.moveTo(-20, 9);
+  ctx.arc(0, 0, 22, Math.PI - .42, tau + .42);
+  ctx.lineTo(4, 42);
+  ctx.quadraticCurveTo(0, 49, -4, 42);
+  ctx.closePath();
+  ctx.shadowColor = '#45195855';
   ctx.shadowOffsetY = 3;
   ctx.shadowBlur = 4;
+  ctx.fillStyle = glaze(ctx, -22, 45, '#ff919d', '#ff537d', '#e92760');
   ctx.fill();
   ctx.shadowColor = 'transparent';
-  ctx.lineWidth = 2.2;
-  ctx.strokeStyle = '#ffefda';
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = 'white';
   ctx.stroke();
+  circle(ctx, 0, 1, 9, '#db325e');
+  circle(ctx, 0, 0, 8, '#fff');
+  ctx.restore();
+}
+
+function hub(ctx) {
+  circle(ctx, 0, 3, 30, '#46256e35');
+  circle(ctx, 0, 0, 30, '#fff');
+  circle(ctx, 0, 0, 26, glaze(ctx, -26, 26, '#a88bff', '#7145e8'));
+  ctx.save();
   ctx.beginPath();
-  ctx.moveTo(386, 192);
-  ctx.lineTo(401, 185);
-  ctx.lineCap = 'round';
-  ctx.strokeStyle = '#ffe1c3';
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 ? 8 : 15;
+    ctx.lineTo(Math.sin(i * tau / 10) * r, -Math.cos(i * tau / 10) * r);
+  }
+  ctx.closePath();
+  ctx.fillStyle = ctx.strokeStyle = glaze(ctx, -15, 15, '#fff4a3', '#ffbf33');
+  ctx.lineWidth = 3;
   ctx.stroke();
-  circle(ctx, 411, 197, 5.2, '#bd6759');
-  circle(ctx, 410.6, 196, 3.8, '#ffe6b8');
+  ctx.fill();
   ctx.restore();
 }
 
@@ -116,75 +75,78 @@ function fitText(ctx, value, width) {
   return chars.join('') + '…';
 }
 
+// Use a second line for longer presets. Keep short labels at full size.
+function labelLines(ctx, text, width) {
+  if (ctx.measureText(text).width <= width * 1.32) return [text];
+  const chars = Array.from(text);
+  let split = Math.ceil(chars.length / 2);
+  const spaces = chars.flatMap((c, i) => c === ' ' ? [i] : []);
+  if (spaces.length) split = spaces.reduce((a,b) => Math.abs(a - split) < Math.abs(b - split) ? a : b);
+  return [chars.slice(0, split).join('').trim(), chars.slice(split).join('').trim()]
+    .map(line => fitText(ctx, line, width * 1.32));
+}
+
 export function drawWheel(canvas, entries, rotation = 0) {
   const width = canvas.clientWidth;
   if (!width) return;
-  const ratio = Math.min(window.devicePixelRatio || 1, 3);
-  const pixels = Math.round(width * ratio);
-  if (canvas.width !== pixels) {
-    canvas.width = pixels;
-    canvas.height = Math.round(pixels * 418 / 440);
-  }
+  const pixels = Math.round(width * Math.min(3, Math.max(1.5, window.devicePixelRatio)));
+  if (canvas.width !== pixels) canvas.width = canvas.height = pixels;
   const ctx = canvas.getContext('2d');
-  ctx.setTransform(canvas.width / 440, 0, 0, canvas.height / 418, 0, 0);
-  ctx.clearRect(0, 0, 440, 418);
+  ctx.setTransform(pixels / 440, 0, 0, pixels / 440, 0, 0);
+  ctx.clearRect(0, 0, 440, 440);
   ctx.lineJoin = 'round';
-  stand(ctx);
   ctx.save();
-  ctx.translate(220, 197);
+  ctx.translate(220, 229);
   rim(ctx);
   ctx.rotate(rotation);
-  const step = tau / Math.max(1, entries.length);
-  entries.forEach((entry, index) => {
-    const start = -Math.PI / 2 + index * step;
+  const count = entries.length;
+  const step = tau / Math.max(1, count);
+  const center = i => -Math.PI / 2 + i * step;
+  entries.forEach((entry, i) => {
     ctx.beginPath();
     ctx.moveTo(0, 0);
-    ctx.arc(0, 0, 165.5, start, start + step);
+    ctx.arc(0, 0, 175, center(i) - step / 2, center(i) + step / 2);
     ctx.closePath();
     ctx.fillStyle = entry.color;
     ctx.fill();
-    if (entries.length > 1 && entries.length <= 64) {
-      ctx.strokeStyle = '#fffaeefa';
-      ctx.lineWidth = entries.length > 20 ? .6 : 1.7;
+    if (count > 1 && count <= 64) {
+      ctx.strokeStyle = 'white';
+      ctx.lineWidth = count > 20 ? .7 : 2.6;
       ctx.stroke();
     }
   });
-  const light = ctx.createRadialGradient(-16,-22,0,0,0,166);
-  light.addColorStop(0,'#fff7eaa6');
-  light.addColorStop(.77,'#fff9ed4d');
-  light.addColorStop(.97,'#fff7e92e');
-  light.addColorStop(1,'#9a778118');
-  circle(ctx, 0, 0, 165.5, light);
-  if (entries.length <= 60) {
-    entries.forEach((entry, index) => {
-      const angle = -Math.PI / 2 + step * (index + .5);
-      const radius = entries.length === 1 ? 0 : entries.length === 2 ? 83 : entries.length <= 8 ? 105 : 115;
+  const light = ctx.createRadialGradient(0, 0, 0, 0, 0, 175);
+  light.addColorStop(0,'#ffffff66');
+  light.addColorStop(.82,'#ffffff14');
+  light.addColorStop(1,'#52365b0a');
+  circle(ctx, 0, 0, 175, light);
+  if (count <= 60) {
+    const compact = count > 8;
+    const radius = count === 1 ? 0 : count === 2 ? 94 : 111;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    const size = compact ? Math.max(9, Math.min(17, 480 / count)) : count > 6 ? 15 : 17;
+    ctx.font = '700 ' + size + 'px "Pretendard", "Segoe UI", "Malgun Gothic", sans-serif';
+    ctx.fillStyle = '#2d2444';
+    entries.forEach((entry, i) => {
+      const angle = center(i);
       ctx.save();
       ctx.translate(Math.cos(angle) * radius, Math.sin(angle) * radius);
-      const compact = entries.length > 8;
-      if (compact) ctx.rotate(angle + (Math.cos(angle) < 0 ? Math.PI : 0));
+      if (compact) ctx.rotate(angle + (Math.cos(angle + rotation) < 0 ? Math.PI : 0));
       else ctx.rotate(-rotation);
-      const hasArt = !compact && entry.image?.complete && entry.image.naturalWidth > 0;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      const side = entries.length <= 2 ? 86 : entries.length <= 6 ? 56 : 43;
-      if (hasArt) ctx.drawImage(entry.image, -side / 2, -side / 2 - 10, side, side);
-      const size = compact ? Math.max(9, Math.min(17, 480 / entries.length)) : 16;
-      ctx.font = '700 ' + size + 'px "Pretendard", "Malgun Gothic", sans-serif';
-      const label = fitText(ctx, entry.label, compact ? 84 : entries.length <= 2 ? 109 : 72);
-      const labelY = hasArt ? side / 2 + 4 : 1;
-      if (entries.length <= 6) {
-        const pillWidth = ctx.measureText(label).width + 16;
-        ctx.beginPath();
-        ctx.roundRect(-pillWidth / 2, labelY - 11, pillWidth, 22, 11);
-        ctx.fillStyle = '#fffbefc9';
-        ctx.fill();
-      }
-      ctx.fillStyle = '#3c4748';
-      ctx.fillText(label, 0, labelY + .5);
+      const hasArt = !compact && entry.image?.naturalWidth > 0;
+      const width = count <= 2 ? 116 : count > 6 ? 58 : 84;
+      const lines = compact ? [fitText(ctx, entry.label, 93)] : labelLines(ctx, entry.label, width);
+      const double = lines.length === 2;
+      const side = count <= 2 ? 78 : count <= 6 ? (double ? 49 : 62) : 40;
+      if (hasArt) ctx.drawImage(entry.image, -side / 2, -side / 2 - (double ? 18 : 10), side, side);
+      const top = hasArt ? side / 2 + (double ? -3 : 4) : double ? -size / 2 : 0;
+      lines.forEach((line, j) => ctx.fillText(line, 0, top + j * size, compact ? 93 : width));
       ctx.restore();
     });
   }
+  ctx.rotate(-rotation);
+  if (count !== 1) hub(ctx);
   ctx.restore();
   pointer(ctx);
 }

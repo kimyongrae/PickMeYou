@@ -2,21 +2,21 @@
   "roulette": {
     "title": "Spin the wheel | Random decision wheel",
     "description": "Add lunch ideas, names or your own choices and spin the wheel. For a quick yes or no, choose the two-option wheel.",
-    "how": "Choose a theme or edit the entries, then spin. Each slot has the same chance on that spin.",
+    "how": "Edit the entries in the list, then select “Spin the wheel”. Each slice has an equal chance of being picked.",
     "question": "Can I avoid picking an option twice?",
-    "answer": "Turn on exclusion before spinning. Drawn values are left out for the rest of the round. Reset the round to include them again."
+    "answer": "Turn on “Exclude drawn entries” before you spin. To put all the entries back on the wheel, select “Include all”."
   },
   "names": {
     "title": "Random name picker",
-    "description": "Pick a random name from a list of students, speakers or teams. Remove each name after the draw to give everyone a turn.",
-    "how": "Choose a roster, replace the sample names and draw. For a presentation order, enable exclusion before the first draw.",
+    "description": "Pick a random name from a list of students, speakers or teams. Draw one name at a time to decide who goes next.",
+    "how": "Choose a list and replace the sample names. Turn on “Exclude drawn entries” before picking the first name to give everyone a turn.",
     "question": "How do I handle two people with the same name?",
     "answer": "Add initials or a group, such as Alex R and Alex S. The exclusion setting tracks the text you enter."
   },
   "dice": {
     "title": "Online dice roller",
     "description": "Roll a six-sided die online to start a board game or break a tie. The recent rolls show what each player rolled.",
-    "how": "Press Roll to get a number from 1 to 6. Recent results show the previous rolls so you can compare turns.",
+    "how": "Select “Roll the die” to get a number from 1 to 6. The last three rolls appear under “Recent results”, newest first.",
     "question": "When rolling dice for a board game, can the same number come up twice?",
     "answer": "Yes. Leave exclusion off for a conventional die. Switch it on to draw each face once per round."
   },
@@ -30,8 +30,8 @@
   "cards": {
     "title": "Random number generator 1 to 100",
     "description": "Flip a card to pick a number between 1 and 100. Draw without repeats when calling raffle tickets or choosing the next turn in class.",
-    "how": "Flip a card to reveal the number. Turn on exclusion before drawing if each ticket should come up only once.",
+    "how": "Turn on “Exclude drawn numbers” before you flip the first card to draw each number only once.",
     "question": "Are 1 and 100 both included?",
-    "answer": "Yes. Once all 100 cards have been drawn with exclusion on, reset the round to return them to the deck."
+    "answer": "Yes. After drawing all 100 cards without repeats, select “Include all” to start again."
   }
 }

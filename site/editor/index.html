@@ -10,24 +10,24 @@
 <body>
   <header class="topbar">
     <div class="header-inner">
-      <h1><img src="/assets/clay/wheel.webp" width="36" height="36" alt=""> 픽미유 문구 편집</h1>
-      <a href="/ko/roulette" id="preview" target="_blank" rel="noopener">로컬 미리보기 ↗</a>
+      <h1><img src="/favicon.svg" width="36" height="36" alt=""> 픽미유 문구 편집</h1>
+      <a href="/ko/roulette" id="preview" target="_blank" rel="noopener">미리보기 ↗</a>
     </div>
   </header>
   <main>
     <section class="filters" aria-label="문구 찾기">
       <label>언어<select id="language"></select></label>
-      <label>화면·문구 유형<select id="group"></select></label>
+      <label>카테고리<select id="group"></select></label>
       <label>문구 검색<input type="search" id="search" placeholder="예: 발표 순서, 다시 뽑기"></label>
       <label class="toggle"><input type="checkbox" id="changed"> 변경한 문구만</label>
     </section>
-    <p id="count" class="count"></p>
+    <p id="count" class="count" aria-live="polite"></p>
     <div id="fields" aria-busy="true"></div>
   </main>
   <footer class="savebar">
     <div class="save-inner">
       <p id="status" role="status">문구를 불러오는 중…</p>
-      <button id="save" type="button" disabled>저장하고 미리보기에 반영</button>
+      <button id="save" type="button" disabled>변경 사항 저장</button>
     </div>
   </footer>
 </body>

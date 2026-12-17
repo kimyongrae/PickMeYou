@@ -114,9 +114,9 @@ function renderRoster() {
   const theme = state.theme;
   $('#board').dataset.roster = theme;
   const eligible = eligibleEntries();
-  const preview = eligible.slice(0,3).map(entry => '<span>' + escapeHTML(entryText(entry)) + '</span>').join('');
+  const preview = eligible.slice(0,3).map(entry => '<span style="--swatch:' + entry.color + '">' + escapeHTML(entryText(entry)) + '</span>').join('');
   const extra = eligible.length > 3 ? '<small>+' + (eligible.length - 3) + '</small>' : '';
-  $('#stage-art').innerHTML = `<div class="roster-scene roster-${theme}"><div class="roster-object"><div class="roster-illustration">${artwork(theme)}</div><strong id="scene-value">${th(rosterActions[theme])}</strong></div><div class="roster-tags">${preview}${extra}</div></div>`;
+  $('#stage-art').innerHTML = `<div class="roster-scene roster-${theme}"><div class="roster-object"><div class="roster-illustration">${artwork(theme)}</div><strong id="scene-value"></strong></div><div class="roster-tags">${preview}${extra}</div></div>`;
 }
 function renderScene() {
   const art = $('#stage-art');
@@ -151,12 +151,13 @@ function entryArt(entry) {
 function rowHTML(entry, index) {
   const label = escapeHTML(entryText(entry));
   return `<div class="item-row" data-drawn="${isDrawn(entry.label)}" data-index="${index}">
+    <button type="button" class="drag" aria-label="${th('reorder', { name: entryText(entry) })}" title="${th('dragHelp')}">${icon('grip')}</button>
     <span class="entry-art" style="--swatch:${entry.color}" aria-hidden="true">${entryArt(entry)}</span>
     <input class="item-input" aria-label="${th('entryN', { n: index + 1 })}" maxlength="80" value="${label}">
-    <button type="button" class="drag" aria-label="${th('reorder', { name: entryText(entry) })}" title="${th('dragHelp')}">${icon('grip')}</button>
     <button type="button" class="remove-item" aria-label="${th('removeName', { name: entryText(entry) })}" title="${th('remove')}">${icon('x')}</button></div>`;
 }
 function renderSettings() {
+  const pending = $('#new-item')?.value;
   const count = isNumber ? '' : `<span class="count" aria-label="${th('count', { n: state.entries.length })}">${state.entries.length}</span>`;
   const roster = mode === 'names' && state.theme !== 'personal' ? state.theme : null;
   const panel = roster ? t(roster) : config.panel;
@@ -170,26 +171,32 @@ function renderSettings() {
     let controls;
     if (game === 'dice') {
       const faces = [1,2,3,4,5,6].map(n => {
-        return `<div class="face-option" data-drawn="${isDrawn(n)}" aria-label="${th('face', { n })}"><span class="pip-tile" aria-hidden="true">${pips(n)}</span><small>${th('face', { n })}</small></div>`;
+        return `<div class="face-option" data-drawn="${isDrawn(n)}"><span class="pip-tile" aria-hidden="true">${pips(n)}</span><small>${th('face', { n })}</small></div>`;
       }).join('');
       controls = '<div class="face-options">' + faces + '</div><p class="range-info">' + th('availableFaces') + ' <strong>' + remaining() + '</strong></p>' + history;
     } else if (game === 'lotto') {
       controls = `<dl class="lotto-rules"><div><dt>${th('range')}</dt><dd>1 – 45</dd></div><div><dt>${th('perDraw')}</dt><dd>${th('sixUnique')}</dd></div></dl>` + history;
     } else {
-      controls = `<p class="range-info">${th('range')} <strong>${state.min} ~ ${state.max}</strong></p>` + history;
+      controls = `<p class="range-info">${th('range')} <strong>${state.min}–${state.max}</strong></p>` + history;
     }
     $('#settings').innerHTML = heading + controls;
   } else {
     const rows = state.entries.map(rowHTML).join('') || '<p class="empty-list">' + th('emptyList') + '</p>';
     $('#settings').innerHTML = heading + `<div class="item-list">${rows}</div><form class="add-row"><input id="new-item" aria-label="${escapeHTML(placeholder)}" placeholder="${escapeHTML(placeholder)}" maxlength="80" required autocomplete="off"><button type="submit" class="add-button">${icon('plus')}${th('add')}</button></form>`;
   }
+  if (pending) $('#new-item').value = pending;
   settings.insertAdjacentHTML('beforeend', '<div class="round-options" id="round-options"></div>');
   renderRoundOptions();
+}
+function remainingText(n) {
+  const key = mode !== 'names' ? 'remaining'
+    : ({ group: 'groupsLeft', team: 'teamsLeft' }[state.theme] || 'peopleLeft');
+  return th(key, { n: n.toLocaleString(locale) });
 }
 function renderRoundOptions() {
   const container = $('#round-options');
   container.innerHTML = `<label><input type="checkbox" id="no-repeat" ${round.enabled ? 'checked' : ''}>${th(isNumber ? 'excludeNumbers' : 'excludeEntries')}</label>
-    ${round.enabled ? '<span class="remaining">' + th('remaining', { n: remaining().toLocaleString(locale) }) + '</span>' : ''}
+    ${round.enabled ? '<span class="remaining">' + remainingText(remaining()) + '</span>' : ''}
     ${round.enabled && round.drawn.size ? '<button type="button" class="text-button" id="reset-round">' + th('reset') + '</button>' : ''}`;
 }
 function selectedPreset(preset) {
@@ -198,7 +205,7 @@ function selectedPreset(preset) {
 function renderPresets() {
   if (isNumber) {
     $('#preset-grid').innerHTML = Object.entries(games).map(([key, item]) =>
-      `<a class="preset-card game-link" href="${localLink('/numbers?game=' + key)}" ${game === key ? 'aria-current="page"' : ''}><span class="preset-picture" aria-hidden="true">${artwork(key)}</span><span class="preset-copy"><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.detail)}</small></span>${game === key ? icon('check', 'preset-action') : ''}</a>`
+      `<a class="preset-card game-link" href="${localLink('/numbers?game=' + key)}" ${game === key ? 'aria-current="page"' : ''}><span class="preset-picture" aria-hidden="true">${artwork(key)}</span><span class="preset-copy"><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.detail)}</small></span>${game === key ? icon('check', 'preset-action') : icon('next','preset-action')}</a>`
     ).join('');
     return;
   }
@@ -212,14 +219,14 @@ function renderPresets() {
     const countKey = { personal: 'peopleCount', group: 'groupCount', team: 'teamCount', speech: 'peopleCount' };
     const detail = th(countKey[preset.theme] || 'count', { n: mode === 'names' ? state.rosters[preset.theme].length : preset.values.length });
     const picture = artwork(preset.theme || ['햄버거','카페라테','YES'][i]);
-    return `<button class="preset-card" type="button" data-preset="${i}" aria-pressed="${selected}"><span class="preset-picture" aria-hidden="true">${picture}</span><span class="preset-copy"><strong>${escapeHTML(preset.title)}</strong><small>${detail}</small></span>${icon(selected ? 'check' : 'addCircle', 'preset-action')}</button>`;
+    return `<button class="preset-card" type="button" data-preset="${i}" aria-pressed="${selected}"><span class="preset-picture" aria-hidden="true">${picture}</span><span class="preset-copy"><strong>${escapeHTML(preset.title)}</strong><small>${detail}</small></span>${icon(selected ? 'check' : 'next', 'preset-action')}</button>`;
   }).join('');
 }
 function updatePlay() {
   const ready = remaining() >= (game === 'lotto' ? 6 : 1);
   $('#play').disabled = busy || !ready;
   const action = mode === 'names' ? t(rosterActions[state.theme]) : config.play;
-  $('#play').innerHTML = icon('play') + escapeHTML(busy ? config.busy + '…' : action);
+  $('#play').innerHTML = icon(mode === 'roulette' ? 'rotate' : 'play') + escapeHTML(busy ? config.busy + '…' : action);
   if (!ready && round.enabled && round.drawn.size) {
     $('#play').textContent = t(game === 'lotto' ? 'tooFew' : 'allDrawn');
   }
@@ -249,7 +256,7 @@ function moveEntry(from, to) {
   state.entries.splice(to, 0, entry);
   rotation = 0;
   refreshSettings();
-  $('.item-row[data-index="' + to + '"] .drag').focus({ preventScroll: true });
+  $('.item-row[data-index="' + to + '"] .drag').focus();
   $('#announcer').textContent = t('moved', { name: entryText(entry), n: to + 1 });
 }
 
@@ -261,6 +268,7 @@ settings.addEventListener('submit', event => {
   const label = input.value.trim();
   if (!label) { input.value = ''; input.reportValidity(); return; }
   state.entries.push({ label, builtIn: false, color: palette[state.entries.length % palette.length] });
+  input.value = '';
   refreshSettings();
   $('.item-list').scrollTop = $('.item-list').scrollHeight;
   $('#new-item').focus();
@@ -278,8 +286,10 @@ settings.addEventListener('click', event => {
   }
   const remove = event.target.closest('.remove-item');
   if (remove) {
-    state.entries.splice(Number(remove.closest('.item-row').dataset.index), 1);
+    const index = Number(remove.closest('.item-row').dataset.index);
+    state.entries.splice(index, 1);
     refreshSettings();
+    (document.querySelectorAll('.remove-item')[Math.min(index, state.entries.length - 1)] || $('#new-item')).focus();
   } else if (event.target.closest('#shuffle')) {
     for (let i = state.entries.length - 1; i > 0; i--) {
       const j = randomIndex(i + 1);
@@ -287,7 +297,7 @@ settings.addEventListener('click', event => {
     }
     rotation = 0;
     refreshSettings();
-
+    $('#shuffle').focus({preventScroll:true});
   }
 });
 settings.addEventListener('input', event => {
@@ -366,6 +376,13 @@ $('#preset-grid').addEventListener('click', event => {
   }
   rotation = 0;
   refreshSettings();
+  const selected = document.querySelector('[data-preset="' + button.dataset.preset + '"]');
+  if ($('#play').getBoundingClientRect().top < 0) {
+    $('#board').scrollIntoView({block:'start'});
+    ($('#play').disabled ? $('#board') : $('#play')).focus({preventScroll:true});
+  } else {
+    selected.focus({preventScroll:true});
+  }
   $('#announcer').textContent = t('loaded', { name: preset.title });
 });
 
@@ -395,7 +412,7 @@ function showResult(entry) {
       <div class="winner-text">
         <p class="winner-caption">${th(titles[theme])}</p>
         <h2 class="result-value" id="winner-value">${escapeHTML(label)}</h2>
-        ${round.enabled ? '<p class="winner-remaining">' + th('remaining', { n: left.toLocaleString(locale) }) + '</p>' : ''}
+        ${round.enabled ? '<p class="winner-remaining">' + remainingText(left) + '</p>' : ''}
       </div>
     </div>
     <div class="dialog-actions">
@@ -517,8 +534,8 @@ function startDraw() {
   const label = entryText(candidates[index]);
   const start = rotation % tau;
   const step = tau / candidates.length;
-  // Entries start at twelve o'clock. The fixed pointer is a quarter turn clockwise.
-  const target = (tau + Math.PI / 2 - (index + .5) * step) % tau;
+  // The first sector is centered under the fixed top pointer.
+  const target = (tau - index * step) % tau;
   const distance = 5 * tau + (target - start + tau) % tau;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const duration = reduced ? 100 : mode === 'roulette' ? 3200 : 1200;
@@ -567,7 +584,7 @@ $('#result-dialog').addEventListener('close', () => {
   resultSnapshot = undefined;
   if (round.enabled) rotation = 0;
   paintWheel();
-  if (mode === 'names' && round.enabled) renderRoster();
+  if (mode === 'names') renderRoster();
   if (again) startDraw();
   else if (!$('#play').disabled) $('#play').focus({ preventScroll: true });
 });
@@ -592,7 +609,7 @@ document.addEventListener('click', event => {
 document.addEventListener('keydown', event => {
   if (document.querySelector('dialog[open]')) return;
   if (event.code !== 'Space' || event.repeat || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-  if (event.target.closest('input,textarea,select,button,a,[contenteditable="true"]')) return;
+  if (event.target.closest('input,textarea,select,button,a,summary,[contenteditable="true"]')) return;
   event.preventDefault();
   startDraw();
 });

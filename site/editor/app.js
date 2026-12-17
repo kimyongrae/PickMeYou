@@ -23,11 +23,11 @@ const groups = {
   navigation: '공통 메뉴·버튼',
 };
 const pageFields = {
-  title: '페이지·검색 제목',
-  description: '페이지·검색 설명',
+  title: '페이지 제목',
+  description: '페이지 설명',
   how: '사용 방법',
   question: '자주 묻는 질문',
-  answer: '질문에 대한 답변',
+  answer: '답변',
 };
 const interfaceGroups = {
   roulette: 'spin spinning entries newEntry menu cafe choice topicPicker shortcutSpin pizza burger sushi chicken pasta tteokbokki americano latte matcha bubbleTea lemonade cocoa yes no',
@@ -35,7 +35,7 @@ const interfaceGroups = {
   dice: 'dice diceDetail roll rolling faces face availableFaces',
   lotto: 'lotto lottoDetail drawSix mixing combination perDraw sixUnique',
   cards: 'cards cardDetail flip dealing numberCards',
-  results: 'history recent recentSets noHistory result wheelResult pickedPersonal pickedGroup pickedTeam pickedSpeaker ok spinAgain drawAgain rolled cardN remaining allDrawn tooFew',
+  results: 'history recent recentSets noHistory result wheelResult pickedPersonal pickedGroup pickedTeam pickedSpeaker ok spinAgain drawAgain rolled cardN remaining peopleLeft groupsLeft teamsLeft allDrawn tooFew',
 };
 const groupByKey = new Map(Object.entries(interfaceGroups).flatMap(
   ([section, keys]) => keys.split(' ').map(key => [key, section]),
@@ -62,7 +62,7 @@ function setStatus(message, error = false) {
 
 function updateSave() {
   save.disabled = saving || drafts.size === 0;
-  setStatus(drafts.size ? `저장할 문구 ${drafts.size}개` : '로컬에서 문구를 편집하고 저장할 수 있습니다.');
+  setStatus(drafts.size ? `저장할 문구 ${drafts.size}개` : '변경 사항은 이 컴퓨터에만 저장됩니다.');
 }
 
 const savedValue = id => overrides[id] ?? original[id];
@@ -70,10 +70,11 @@ const currentValue = id => drafts.get(id) ?? savedValue(id);
 
 function describe(id) {
   const [type, lang, key, field] = id.split('.');
-  const korean = original[[type, 'ko', key, field].filter(part => part !== undefined).join('.')];
+  const koreanId = [type, 'ko', key, field].filter(part => part !== undefined).join('.');
+  const korean = lang === 'ko' ? original[koreanId] : currentValue(koreanId);
   if (type === 'pages') return {section: key, label: pageFields[field], korean};
   if (type === 'editorial' && field !== undefined) {
-    return {section: key, label: field === '0' ? '페이지·검색 제목' : '페이지·검색 설명', korean};
+    return {section: key, label: field === '0' ? '페이지 제목' : '페이지 설명', korean};
   }
   if (type === 'editorial') return {
     section: ({email:'contact', privacyContact:'privacy'})[key] ?? 'navigation',
@@ -100,6 +101,7 @@ function makeField(id, {label, korean, key, lang}) {
   const control = element('div');
   const input = element('textarea');
   input.id = fieldId;
+  input.lang = language.value;
   input.rows = original[id].length > 75 ? 3 : 1;
   input.maxLength = 3000;
   input.value = currentValue(id);
@@ -156,7 +158,9 @@ function render() {
     const rows = visible.get(section);
     if (!rows) continue;
     const card = element('section', '', 'section');
-    card.append(element('h2', groups[section]));
+    const title = element('h2', groups[section]);
+    title.append(element('span', String(rows.length)));
+    card.append(title);
     for (const [id, meta] of rows) card.append(makeField(id, meta));
     sections.push(card);
     total += rows.length;
@@ -181,7 +185,7 @@ async function saveDrafts() {
   saving = true;
   render();
   save.disabled = true;
-  setStatus('저장하고 로컬 미리보기를 갱신하는 중…');
+  setStatus('저장 중…');
   try {
     const data = await request(api, {
       method: 'POST',
@@ -191,7 +195,7 @@ async function saveDrafts() {
     ({overrides, revision} = data);
     const size = drafts.size;
     drafts.clear();
-    setStatus(`${size}개 문구를 저장했습니다. 로컬 미리보기에서 확인하세요.`);
+    setStatus(`${size}개 문구를 저장했습니다. 미리보기에서 확인하세요.`);
   } catch (error) {
     setStatus(error.message || '문구를 저장하지 못했습니다.', true);
     if (error.field) {

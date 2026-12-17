@@ -2,11 +2,11 @@
   color-scheme: light;
   font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
   color: #202945;
-  background: #f3f5fa;
+  background: #f8f9fe;
   --ink: #202945;
   --muted: #555f77;
   --line: #d8ddea;
-  --accent: #4b48a5;
+  --accent: #613ad6;
 }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -16,8 +16,8 @@ body { margin: 0; }
 .header-inner, .save-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .header-inner { min-height: 72px; padding-block: 12px; }
 h1 { display: flex; gap: 8px; align-items: center; font-size: clamp(1.1rem, 3.5vw, 1.4rem); margin: 0; }
-a { color: var(--accent); text-underline-offset: .22em; font-weight: 650; }
-.header-inner a { font-size: .9rem; }
+a { color: var(--accent); text-decoration: none; font-weight: 650; }
+.header-inner a { font-size: .9rem; padding: 11px 14px; background: #f1edff; border-radius: 12px; }
 main { margin-block: 28px 36px; min-height: 65vh; }
 .filters, .section { border: 1px solid var(--line); border-radius: 16px; background: white; }
 .filters { display: grid; grid-template-columns: 1fr 1.2fr 1.75fr auto; gap: 14px; align-items: end; padding: 18px; }
@@ -31,24 +31,31 @@ input[type="search"], select, textarea {
 .filters .toggle { display: flex; align-items: center; gap: 6px; min-height: 42px; padding-inline: 3px; }
 input[type="checkbox"] { accent-color: var(--accent); width: 18px; height: 18px; }
 .count { font-size: .9rem; color: var(--muted); margin: 18px 3px 12px; }
-.section { margin-bottom: 14px; }
-.section h2 { font-size: 1.04rem; margin: 0; padding: 14px 18px; }
+.section { margin-bottom: 24px; overflow: clip; box-shadow: 0 5px 20px #38277108; }
+.section h2 { display: flex; align-items: center; gap: 10px; font-size: 1.1rem; margin: 0; padding: 16px 20px; background: #faf9ff; }
+.section h2 span { color: var(--accent); background: #eee9ff; padding: 2px 9px; font-size: .88rem; border-radius: 9px; }
 .field { display: grid; grid-template-columns: minmax(130px, 1fr) 3.7fr; gap: 14px; padding: 16px 18px; border-top: 1px solid var(--line); }
 .field[data-edited="true"] { background: #f5f4ff; }
-.field label { overflow-wrap: anywhere; }
+.field label { overflow-wrap: anywhere; line-height: 1.6; }
+.field > div { min-width: 0; }
+.field:focus-within { background: #f8f7ff; }
+.field:focus-within label { color: var(--accent); }
 .field small, .reference { display: block; color: var(--muted); font-size: .84rem; line-height: 1.5; overflow-wrap: anywhere; }
 .field small { margin-top: 6px; }
 .reference { margin-top: 8px; }
-textarea { display: block; resize: vertical; min-height: 44px; line-height: 1.55; }
-.restore { display: inline; border: 0; background: transparent; color: var(--accent); padding: 0; text-decoration: underline; cursor: pointer; margin-top: 8px; font-size: .84rem; }
+textarea { field-sizing: content; max-height: 45vh; display: block; resize: vertical; min-height: 44px; line-height: 1.55; }
+.restore { display: inline; border: 0; background: transparent; color: var(--accent); padding: 0; text-decoration: underline; cursor: pointer; margin-top: 8px; font-size: .84rem; min-height: 36px; }
 .restore[hidden] { display: none; }
 :focus-visible { outline: 2px solid #5245bb; outline-offset: 3px; }
-.savebar { position: sticky; bottom: 0; border-top: 1px solid var(--line); padding: 12px 0; }
+html { scroll-padding-block: 16px 142px; }
+select, input[type=checkbox], .toggle { cursor: pointer; }
+.savebar { position: sticky; bottom: 0; border-top: 1px solid var(--line); padding: 12px 0 calc(12px + env(safe-area-inset-bottom)); }
 .save-inner p { margin: 0; font-size: .9rem; line-height: 1.45; }
 .save-inner p[data-error="true"] { color: #9f2044; }
 #save { flex-shrink: 0; color: #fff; background: var(--accent); border: 0; padding: 12px 16px; border-radius: 10px; font-weight: 650; cursor: pointer; }
 #save:disabled { opacity: .65; cursor: default; }
 @media (max-width: 700px) {
+  input[type="search"], select, textarea { font-size: 1rem; }
   .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .field { grid-template-columns: 1fr; gap: 9px; }
 }
@@ -56,5 +63,6 @@ textarea { display: block; resize: vertical; min-height: 44px; line-height: 1.55
   .filters label:nth-child(3) { grid-column: 1 / -1; }
   .filters { padding: 12px; }
   .save-inner { flex-wrap: wrap; }
+  .header-inner a { padding-inline: 6px; white-space: nowrap; }
   #save { width: 100%; }
 }

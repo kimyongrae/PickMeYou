@@ -24,7 +24,10 @@ try {
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'horizontal overflow '+lang+'/'+game);
    if(game==='roulette'){
     await p.locator('#new-item').fill('Alex & Kim');
+    await p.locator('#shuffle').click();
+    assert.equal(await p.locator('#new-item').inputValue(),'Alex & Kim');
     await p.locator('.add-button').click();
+    assert.equal(await p.locator('#new-item').inputValue(),'');
     assert.ok(await p.locator('.item-input').evaluateAll(xs=>xs.some(x=>x.value==='Alex & Kim')));
     const last=p.locator('.item-row').last();await last.locator('.drag').focus();await p.keyboard.press('ArrowUp');
     await p.locator('.item-row').filter({has:p.locator('input[value="Alex & Kim"]')}).first().locator('.remove-item').click();
@@ -38,6 +41,9 @@ try {
  await p.selectOption('#language-select',pagePath('fr','cards'));await p.waitForURL('**/fr/cards');await p.locator('#play:enabled').waitFor();
  await p.locator('#history-button').click();assert.ok((await p.locator('#history-content').innerText()).length);await p.keyboard.press('Escape');
  await p.goto('/en/roulette');
+ await p.locator('summary').focus();
+ await p.keyboard.press('Space');
+ assert.ok(await p.locator('details[open]').count(),'FAQ should open without starting a draw');
  await p.locator('[data-preset="2"]').click();
  await p.locator('#no-repeat').check();
  const winners=new Set();

@@ -3,10 +3,19 @@ import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {XMLValidator,XMLParser} from 'fast-xml-parser';
 import {languages,pages,games,pagePath,origin,legacyTarget} from './routes.js';
-import {messages} from '../messages.js';
+import {messages,europeanPortuguese} from '../messages.js';
 const read=file=>readFileSync('dist/'+file,'utf8');
 const xml=file=>{const raw=read(file);assert.equal(XMLValidator.validate(raw),true);return new XMLParser().parse(raw)};
 const fileFor=path=>path==='/'?'index.html':path.slice(1)+(path.split('/').pop().includes('.')?'':'.html');
+test('Translated controls and regional overrides preserve placeholders',()=>{
+  const slots = text => (text.match(/\{\w+\}/g) || []).sort();
+  for (const [lang,copy] of Object.entries({...messages,'pt-PT':europeanPortuguese})) {
+    for (const [key,text] of Object.entries(copy)) {
+      assert.ok(text.trim(),lang+'/'+key);
+      assert.deepEqual(slots(text),slots(messages.en[key]),lang+'/'+key);
+    }
+  }
+});
 test('63 standalone pages: metadata, headings, language pairs, structured data, accessible internal links',()=>{
   const titles=new Set(),descriptions=new Set(),headings=new Set();
   for(const lang of Object.keys(languages)){

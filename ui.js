@@ -1,6 +1,8 @@
 import { t } from './i18n.js';
 
 const paths = {
+  next: '<path d="m9 5 7 7-7 7"/>',
+  rotate: '<path d="M20.5 10A8.6 8.6 0 1 0 19 17M20.5 4.5V10H15" stroke-width="2.3"/>',
   wheel: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.1"/><path d="m12 3 0 7m8-2.5-6 3.5m6 5.5-6-3.5m-2 8v-7m-8 2.5 6-3.5M4 7.5l6 3.5"/>',
   ticket: '<path d="m4.5 8 13.8-3.6a1.5 1.5 0 0 1 1.8 1.1l.7 2.6a2.3 2.3 0 0 0 1 4.3l.6 2.3a1.5 1.5 0 0 1-1.1 1.9L7 20.1a1.5 1.5 0 0 1-1.8-1.1l-.6-2.4a2.2 2.2 0 0 0-1.1-4.3l-.6-2.5A1.5 1.5 0 0 1 4.5 8Z"/><path d="m14.7 7.4.5 1.8m.7 2.3.5 1.8m.5 1.7.3 1"/>',
   dice: '<rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><g fill="currentColor" stroke="none"><circle cx="8" cy="8" r="1.35"/><circle cx="16" cy="8" r="1.35"/><circle cx="12" cy="12" r="1.35"/><circle cx="8" cy="16" r="1.35"/><circle cx="16" cy="16" r="1.35"/></g>',
