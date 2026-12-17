@@ -42,7 +42,10 @@ ${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></scrip
   const langLinks = Object.entries(languages).map(([l,name])=>`<option lang="${l}" value="${pagePath(l,page)}" ${l===lang?'selected':''}>${name}</option>`).join('');
   const languageSelect = `<div class="language"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg><select id="language-select" aria-label="${m.language}">${langLinks}</select></div>`;
   const infoLinks = information.map(id=>`<a href="${path(id)}">${e[id][0]}</a>`).join('');
-  const consent = `<label class="privacy-toggle"><input type="checkbox" id="allow-statistics">${e.analytics}</label>`;
+  const consent = `<div class="analytics-choices">
+<label class="privacy-toggle"><input type="checkbox" id="allow-statistics">${e.analytics}</label>
+<label class="privacy-toggle"><input type="checkbox" id="allow-google-analytics">${e.googleAnalytics}</label>
+</div>`;
   const footer = `<footer class="page-footer"><nav aria-label="${brand}">${infoLinks}</nav>${page==='privacy'?'':consent}
 <noscript>${Object.entries(languages).map(([l,name])=>`<a lang="${l}" href="${pagePath(l,page)}">${name}</a>`).join(' · ')}</noscript></footer>`;
   const historyButton = tool ? `<button type="button" id="history-button" class="history-button" aria-label="${m.history}"><i data-icon="history"></i><span>${m.history}</span></button>` : '';
@@ -72,7 +75,7 @@ ${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></scrip
 <noscript>${e.noscript}</noscript></section><section class="settings" id="settings" aria-label="${m.settings}"><div class="settings-heading"><div class="panel-title"><h2>${panel}</h2></div></div>${preview}<div class="round-options">${m[number?'excludeNumbers':'excludeEntries']}</div></section></div>
 <section class="presets" aria-labelledby="presets-title"><h2 id="presets-title"><span>${presetTitle}</span></h2><div class="preset-grid" id="preset-grid">${staticPresets}</div></section>
 <article class="tool-guide"><section><h2>${e.how}</h2><p>${escape(description)}</p><p>${escape(article.how)}</p></section><section><h2>${e.faq}</h2><details><summary>${escape(article.question)}</summary><p>${escape(article.answer)}</p></details></section></article>${ad}` :
-`<article class="info-card"><h1 id="page-title">${escape(title)}</h1><p>${escape(description)}</p>${page==='privacy'?consent:''}${privacyContact}${contact}</article>`;
+`<article class="info-card"><h1 id="page-title">${escape(title)}</h1><p>${escape(description)}</p>${page==='privacy'?'<p>'+e.googleAnalyticsPrivacy+'</p>'+consent:''}${privacyContact}${contact}</article>`;
   const fields={lang,page,mode,game:number?page:'',skip:e.skip,head,home:path('roulette'),homeLabel:m.home,brand:lang==='ko'?'픽미<b>유</b>':'PickMe<b>You</b>',tools:m.tools,nav,languageSelect,historyButton,content:workspace,footer,dialogs};
   return template.replace(/\{\{(\w+)\}\}/g,(_,key)=>fields[key]);
 }

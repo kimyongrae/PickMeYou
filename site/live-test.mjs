@@ -10,7 +10,7 @@ async function pageCheck(path,lang,page) {
  assert.ok(html.includes('<html lang="'+lang+'">'),path);
  assert.ok(html.includes('rel="canonical" href="'+origin+pagePath(lang,page)+'"'),path);
  assert.match(r.headers.get('cache-control')||'',/no-transform/,path);
- assert.doesNotMatch(html,/<script[^>]+src=["'][^"']*cloudflareinsights/i,path);
+ assert.doesNotMatch(html,/<script[^>]+src=["'][^"']*(?:cloudflareinsights|googletagmanager)/i,path);
  return html;
 }
 const home=await pageCheck('/','ko','roulette');

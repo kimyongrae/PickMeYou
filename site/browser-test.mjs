@@ -59,6 +59,8 @@ try {
  assert.equal(external.size,0,'Unexpected requests '+[...external]);assert.deepEqual(errors,[]);
  await p.locator('#allow-statistics').check();
  assert.equal(await p.locator('script[data-cf-beacon]').count(),0,'Local preview must not report production visits');
+ await p.locator('#allow-google-analytics').check();
+ assert.equal(await p.locator('script[data-ga-tag]').count(),0,'Local preview must not report to GA4');
  await checkAnalytics(browser,baseURL);
  console.log(JSON.stringify({draws:35,widths:[320,360,375,390,768,1024,1440],consoleErrors:errors.length,externalRequests:external.size,metrics}));
 }finally{await browser.close()}

@@ -42,7 +42,8 @@ const groupByKey = new Map(Object.entries(interfaceGroups).flatMap(
 ));
 const editorialFields = {
   how: '사용 방법 제목', faq: '자주 묻는 질문 제목', skip: '본문으로 이동', noscript: 'JavaScript 안내',
-  ad: '광고 표시', analytics: '방문 통계 동의', email: '이메일 문의 버튼', privacyContact: '개인정보 문의 안내',
+  ad: '광고 표시', analytics: 'Cloudflare 통계 동의', googleAnalytics: 'Google Analytics 동의',
+  googleAnalyticsPrivacy: 'Google Analytics 개인정보 안내', email: '이메일 문의 버튼', privacyContact: '개인정보 문의 안내',
 };
 const drafts = new Map();
 let original, overrides, revision, pages;
@@ -77,7 +78,7 @@ function describe(id) {
     return {section: key, label: field === '0' ? '페이지 제목' : '페이지 설명', korean};
   }
   if (type === 'editorial') return {
-    section: ({email:'contact', privacyContact:'privacy'})[key] ?? 'navigation',
+    section: ({email:'contact', privacyContact:'privacy', googleAnalyticsPrivacy:'privacy'})[key] ?? 'navigation',
     label: editorialFields[key] ?? key,
     korean,
   };

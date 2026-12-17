@@ -29,10 +29,13 @@ select?.addEventListener('change', () => {
   location.assign(url);
 });
 const consentKey = 'pickmeyou.statistics';
+const gaConsentKey = 'pickmeyou.google-analytics';
+const measurementId = 'G-8BHK60VWEB';
 const choice = document.querySelector('#allow-statistics');
+const googleChoice = document.querySelector('#allow-google-analytics');
 const privacySignal = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1';
-function savedConsent() {
-  try { return localStorage.getItem(consentKey) === 'yes'; } catch { return false; }
+function savedConsent(key) {
+  try { return localStorage.getItem(key) === 'yes'; } catch { return false; }
 }
 function applyConsent(allowed) {
   const enabled = allowed && !privacySignal;
@@ -53,18 +56,59 @@ function applyConsent(allowed) {
   script.dataset.cfBeacon = JSON.stringify({token:'afb85c0c135c49e2b7ef0554abaafdad',spa:false});
   document.head.append(script);
 }
-applyConsent(savedConsent());
-choice?.addEventListener('change', () => {
-  const allowed = choice.checked;
-  try { localStorage.setItem(consentKey, allowed ? 'yes' : 'no'); } catch {}
-  applyConsent(allowed);
-});
-window.addEventListener('storage', event => {
-  if (event.key === consentKey || event.key === null) applyConsent(savedConsent());
-});
-window.addEventListener('pageshow', event => {
-  if (event.persisted) applyConsent(savedConsent());
-});
+function applyGoogleConsent(allowed) {
+  const enabled = allowed && !privacySignal;
+  googleChoice.checked = enabled;
+  googleChoice.disabled = privacySignal;
+  // Google checks this flag before sending analytics, including when its tag is already loaded.
+  window['ga-disable-' + measurementId] = !enabled;
+  const tag = document.querySelector('script[data-ga-tag]');
+  if (!enabled) {
+    if (tag) location.reload();
+    return;
+  }
+  if (tag || redirecting || location.origin !== origin) return;
+
+  window.dataLayer ||= [];
+  function gtag() { window.dataLayer.push(arguments); }
+  gtag('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
+  gtag('consent', 'update', { analytics_storage: 'granted' });
+  gtag('js', new Date());
+  gtag('config', measurementId, {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false,
+    cookie_domain: location.hostname,
+  });
+  const script = document.createElement('script');
+  script.async = true;
+  script.dataset.gaTag = measurementId;
+  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+  document.head.append(script);
+}
+
+function bindConsent(input, key, apply) {
+  if (!input) return;
+  const restoreConsent = () => apply(savedConsent(key));
+  restoreConsent();
+  input.addEventListener('change', () => {
+    const allowed = input.checked;
+    try { localStorage.setItem(key, allowed ? 'yes' : 'no'); } catch {}
+    apply(allowed);
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) restoreConsent();
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) restoreConsent();
+  });
+}
+bindConsent(choice, consentKey, applyConsent);
+bindConsent(googleChoice, gaConsentKey, applyGoogleConsent);
 const slot = document.querySelector('[data-ad-client]');
 if (slot && typeof window.__tcfapi === 'function') {
   window.__tcfapi('addEventListener', 2, (tc, ok) => {
