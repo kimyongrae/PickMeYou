@@ -9,7 +9,7 @@ const axe=createRequire(import.meta.url).resolve('axe-core/axe.min.js');
 const violations=[];
 try{
  const page=await browser.newPage({baseURL,viewport:{width:375,height:850},reducedMotion:'reduce'});
- for(const path of ['/','/en/names','/fr/lotto','/ko/privacy','/de/contact']){
+ for(const path of ['/','/en/names','/fr/lotto','/ko/privacy','/de/contact','/ko/about']){
   await page.goto(path);
   if(await page.locator('#play').count())await page.locator('#play:enabled').waitFor();
   await page.addScriptTag({path:axe});

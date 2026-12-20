@@ -366,8 +366,15 @@ dialog::backdrop { background: #2e263f5c; backdrop-filter: blur(3px); }
 .tool-guide summary::marker { color: var(--accent); }
 .info-card { max-width: 72ch; margin: 4vh auto; padding: clamp(20px,4vw,44px); background: white; border: 1px solid var(--line); border-radius: 22px; }
 .info-card h1 { margin-bottom: 18px; font-size: clamp(1.5rem,4vw,2rem); overflow-wrap: anywhere; }
+.tool-list { list-style: none; padding: 0; margin: 24px 0 0; }
+.tool-list li { border-top: 1px solid var(--line); }
+.tool-list a { display: flex; align-items: flex-start; gap: 14px; padding: 16px 0; color: #505167; line-height: 1.6; overflow-wrap: anywhere; }
+.tool-list strong { display: block; color: var(--accent-dark); margin-bottom: 3px; }
+.tool-list a:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .page-footer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: space-between; padding: 20px max(3%,(100% - 1160px)/2); background: white; border-top: 1px solid var(--line); font-size: .88rem; color: var(--muted); }
 .page-footer nav { display: flex; flex-wrap: wrap; gap: 0 22px; }
+.page-footer .translations { width: 100%; border-top: 1px solid var(--line); padding-top: 6px; }
+.translations a { min-height: 44px; }
 .page-footer a,.contact-link { display: inline-block; padding-block: 12px; overflow-wrap: anywhere; }
 .contact-link,.page-footer a:hover { color: var(--accent-dark); text-underline-offset: 3px; text-decoration: underline; }
 .analytics-choices { display: flex; flex-wrap: wrap; column-gap: 16px; }
@@ -449,6 +456,7 @@ dialog::backdrop { background: #2e263f5c; backdrop-filter: blur(3px); }
   .scenery b { width: 6px; height: 14px; }
   .tool-guide { margin-top: 26px; gap: 18px; font-size: .94rem; }
   .page-footer { gap: 0; }
+  .page-footer .translations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 8px; }
   .history-dialog { padding: 14px; }
 }
 @media (max-width:480px) {

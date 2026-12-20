@@ -45,12 +45,16 @@ ${autoAds ? `<template id="auto-ads"><script async src="https://pagead2.googlesy
   const langLinks = Object.entries(languages).map(([l,name])=>`<option lang="${l}" value="${pagePath(l,page)}" ${l===lang?'selected':''}>${name}</option>`).join('');
   const languageSelect = `<div class="language"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg><select id="language-select" aria-label="${m.language}">${langLinks}</select></div>`;
   const infoLinks = information.map(id=>`<a href="${path(id)}">${e[id][0]}</a>`).join('');
+  const translations = Object.entries(languages)
+    .filter(([code]) => code !== lang)
+    .map(([code, name]) => `<a lang="${code}" hreflang="${code}" href="${pagePath(code,page)}">${name}</a>`)
+    .join('');
   const consent = `<div class="analytics-choices">
 <label class="privacy-toggle"><input type="checkbox" id="allow-statistics">${e.analytics}</label>
 <label class="privacy-toggle"><input type="checkbox" id="allow-google-analytics">${e.googleAnalytics}</label>
 </div>`;
   const footer = `<footer class="page-footer"><nav aria-label="${brand}">${infoLinks}</nav>${page==='privacy'?'':consent}
-<noscript>${Object.entries(languages).map(([l,name])=>`<a lang="${l}" href="${pagePath(l,page)}">${name}</a>`).join(' · ')}</noscript></footer>`;
+<nav class="translations" aria-label="${m.language}">${translations}</nav></footer>`;
   const historyButton = tool ? `<button type="button" id="history-button" class="history-button" aria-label="${m.history}"><i data-icon="history"></i><span>${m.history}</span></button>` : '';
   const dialogs = tool ? `<dialog id="result-dialog" class="result-dialog"><div id="result-content"></div></dialog>
 <dialog id="history-dialog" class="history-dialog" aria-label="${m.history}"><div class="history-heading"><h2><i data-icon="history"></i>${m.history}</h2><button type="button" class="icon-button" data-close="history-dialog" aria-label="${m.close}"><i data-icon="x"></i></button></div><div id="history-content"></div></dialog>
@@ -73,6 +77,9 @@ ${autoAds ? `<template id="auto-ads"><script async src="https://pagead2.googlesy
 ${consent}
 <p>${e.privacyContact} · <a class="contact-link" href="mailto:${config.contact}">${config.contact}</a></p>` : '';
   const contact = page==='contact'?`<a class="contact-link" href="mailto:${config.contact}?subject=PickMeYou">${e.email}</a>`:'';
+  const toolList = page === 'about' ? `<ul class="tool-list">${games.map(id => `
+<li><a href="${path(id)}">${art(pictures[id], 40)}<span><strong>${m[id]}</strong>
+${escape(books[lang][id].description)}</span></a></li>`).join('')}</ul>` : '';
   const ad = tool && config.slot ? `<aside class="ad-space" aria-label="${e.ad}"><small>${e.ad}</small><ins class="adsbygoogle" data-ad-client="${config.publisher}" data-ad-slot="${config.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`:'';
   const workspace = tool ? `<h1 id="page-title" class="sr-only">${escape(title)}</h1>
 <div class="workspace"><section class="play-board" id="board" aria-labelledby="page-title" tabindex="-1" data-mode="${mode}" data-game="${number?page:''}">
@@ -82,7 +89,7 @@ ${consent}
 <noscript>${e.noscript}</noscript></section><section class="settings" id="settings" aria-label="${m.settings}"><div class="settings-heading"><div class="panel-title"><h2>${panel}</h2></div></div>${preview}<div class="round-options">${m[number?'excludeNumbers':'excludeEntries']}</div></section></div>
 <section class="presets" aria-labelledby="presets-title"><h2 id="presets-title"><span>${presetTitle}</span></h2><div class="preset-grid" id="preset-grid">${staticPresets}</div></section>
 <article class="tool-guide"><section><h2>${e.how}</h2><p>${escape(description)}</p><p>${escape(article.how)}</p></section><section><h2>${e.faq}</h2><details><summary>${escape(article.question)}</summary><p>${escape(article.answer)}</p></details></section></article>${ad}` :
-`<article class="info-card"><h1 id="page-title">${escape(title)}</h1><p>${escape(description)}</p>${privacyDetails}${contact}</article>`;
+`<article class="info-card"><h1 id="page-title">${escape(title)}</h1><p>${escape(description)}</p>${toolList}${privacyDetails}${contact}</article>`;
   const fields={lang,page,mode,game:number?page:'',skip:e.skip,head,home:path('roulette'),homeLabel:m.home,brand:lang==='ko'?'픽미<b>유</b>':'PickMe<b>You</b>',tools:m.tools,nav,languageSelect,historyButton,content:workspace,footer,dialogs};
   return template.replace(/\{\{(\w+)\}\}/g,(_,key)=>fields[key]);
 }

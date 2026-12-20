@@ -39,6 +39,28 @@ test('63 standalone pages: metadata, headings, language pairs, structured data, 
     }
   }
 });
+test('HTML links from the homepage reach every canonical page without JavaScript', () => {
+  const codes = Object.keys(languages);
+  const expected = new Set(codes.flatMap(lang => pages.map(page => pagePath(lang, page))));
+  const visited = new Set(['/']);
+  for (const path of visited) {
+    const html = read(fileFor(path)).replace(/<noscript>.*?<\/noscript>/gs, '');
+    const links = [...html.matchAll(/<a\b[^>]* href="(\/[^"]*)"/g)].map(match => match[1]);
+    for (const href of links) {
+      assert.ok(expected.has(href), path + ' links to a noncanonical URL ' + href);
+      visited.add(href);
+    }
+    const [, lang, page] = (path === '/' ? '/ko/roulette' : path).split('/');
+    for (const code of codes.filter(code => code !== lang)) {
+      assert.ok(links.includes(pagePath(code, page)), path + ' missing translation ' + code);
+    }
+    if (page === 'about') {
+      for (const game of games) assert.ok(links.includes(pagePath(lang, game)));
+    }
+  }
+  visited.delete('/');
+  assert.deepEqual(visited, expected);
+});
 test('sitemap index, all alternates, robots and initial HTML verification tokens',()=>{
  const expected=new Set(Object.keys(languages).flatMap(l=>pages.map(p=>origin+pagePath(l,p))));
  const index=xml('sitemap.xml').sitemapindex.sitemap;assert.equal(index.length,7);

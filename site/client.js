@@ -23,10 +23,15 @@ if (!legacy && location.pathname === '/' && select) {
     location.replace(match.value + location.search + location.hash);
   }
 }
+function rememberLanguage(lang) {
+  try { localStorage.setItem('pickmeyou.language', lang); } catch {}
+}
 select?.addEventListener('change', () => {
-  const url = new URL(select.value, location.origin);
-  try { localStorage.setItem('pickmeyou.language', select.selectedOptions[0].lang); } catch {}
-  location.assign(url);
+  rememberLanguage(select.selectedOptions[0].lang);
+  location.assign(new URL(select.value, location.origin));
+});
+document.querySelectorAll('.translations a').forEach(link => {
+  link.addEventListener('click', () => rememberLanguage(link.lang));
 });
 const consentKey = 'pickmeyou.statistics';
 const gaConsentKey = 'pickmeyou.google-analytics';

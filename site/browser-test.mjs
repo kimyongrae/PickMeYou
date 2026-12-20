@@ -56,6 +56,14 @@ try {
  for(const [oldPath,newPath] of [['/numbers?game=cards&lang=ja','/ja/cards'],['/names?lang=fr-CA','/fr/names'],['/roulette?lang=en-GB','/en/roulette'],['/?lang=ja','/ja/roulette']]){
   await p.goto(oldPath);await p.waitForURL('**'+newPath);await p.locator('#play:enabled').waitFor();
  }
+ await p.goto('/ko/about');
+ await p.locator('.translations a[lang="en"]').click();
+ await p.waitForURL('**/en/about');
+ await p.locator('.tool-list a[href="/en/dice"]').click();
+ await p.waitForURL('**/en/dice');
+ await p.locator('#play:enabled').waitFor();
+ await p.goto('/');
+ await p.waitForURL('**/en/roulette');
  assert.equal(external.size,0,'Unexpected requests '+[...external]);assert.deepEqual(errors,[]);
  await p.locator('#allow-statistics').check();
  assert.equal(await p.locator('script[data-cf-beacon]').count(),0,'Local preview must not report production visits');

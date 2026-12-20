@@ -7,6 +7,12 @@ async function pageCheck(path,lang,page) {
  const r=await get(path);
  assert.equal(r.status,200,path);
  const html=await r.text();
+ assert.doesNotMatch(r.headers.get('x-robots-tag') || '', /\b(noindex|none)\b/i, path);
+ assert.doesNotMatch(html, /<meta[^>]*name="(?:robots|googlebot)"[^>]*content="[^"]*\b(noindex|none)\b/i, path);
+ assert.equal((html.match(/rel="canonical"/g) || []).length, 1, path);
+ for (const code of Object.keys(languages)) {
+   if (code !== lang) assert.ok(html.includes('hreflang="'+code+'" href="'+pagePath(code,page)+'"'),path);
+ }
  assert.ok(html.includes('<html lang="'+lang+'">'),path);
  assert.ok(html.includes('rel="canonical" href="'+origin+pagePath(lang,page)+'"'),path);
  assert.match(r.headers.get('cache-control')||'',/no-transform/,path);
