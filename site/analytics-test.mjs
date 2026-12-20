@@ -12,6 +12,9 @@ export async function checkAnalytics(browser, baseURL) {
   const source = fixture ? await readFile(fixture, 'utf8') : '';
   const loads = [];
   const googleLoads = [];
+  const ads = [];
+  const adScript = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' +
+    (process.env.ADSENSE_CLIENT || 'ca-pub-1260998752478544');
   try {
     await ctx.route('**/*', async route => {
       const req = route.request();
@@ -19,6 +22,9 @@ export async function checkAnalytics(browser, baseURL) {
       if (url.origin === origin) {
         const response = await ctx.request.get(new URL(url.pathname + url.search, baseURL).href);
         await route.fulfill({response});
+      } else if (url.href === adScript) {
+        ads.push(url.href);
+        await route.fulfill({contentType:'text/javascript',headers:{'Access-Control-Allow-Origin':'*'},body:''});
       } else if (url.href === beacon) {
         loads.push(req.url());
         await route.fulfill({contentType:'text/javascript',headers:{'Access-Control-Allow-Origin':'*'},body:source});
@@ -35,6 +41,10 @@ export async function checkAnalytics(browser, baseURL) {
     const page = await ctx.newPage();
     const optIn = page.locator('#allow-statistics');
     await page.goto(origin + '/ko/roulette');
+    assert.equal(ads.length, 1);
+    const tag = page.locator('head script[src*="adsbygoogle.js"]');
+    assert.equal(await tag.getAttribute('crossorigin'), 'anonymous');
+    assert.ok(await tag.evaluate(script => script.async));
     assert.equal(await optIn.isChecked(), false);
     assert.equal(loads.length, 0);
     const googleOptIn = page.locator('#allow-google-analytics');
@@ -61,6 +71,7 @@ export async function checkAnalytics(browser, baseURL) {
       'consent', 'consent', 'js', 'config',
     ]);
     await page.goto(origin + '/ko/privacy');
+    assert.equal(ads.length, 3, 'One ad request per game page, none on privacy');
     assert.equal(await optIn.isChecked(), false);
     assert.equal(await googleOptIn.isChecked(), true);
     assert.equal(googleLoads.length, 2);
@@ -75,7 +86,8 @@ export async function checkAnalytics(browser, baseURL) {
         localStorage.setItem('pickmeyou.google-analytics','yes');
         Object.defineProperty(navigator,prop,{value});
       }, [prop,value]);
-      await tab.goto(origin + '/en/privacy');
+      await tab.goto(origin + '/en/roulette');
+      assert.equal(ads.length, 3, 'Privacy signals prevent ad requests');
       assert.equal(await tab.locator('#allow-statistics').isDisabled(), true);
       assert.equal(await tab.locator('script[data-cf-beacon]').count(), 0);
       assert.equal(await tab.locator('#allow-google-analytics').isDisabled(), true);

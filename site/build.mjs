@@ -22,10 +22,14 @@ async function put(path,body){
 const read = file=>readFile(file,'utf8');
 const template=await read('index.html');
 const codes=Object.keys(languages);
-const publisher=process.env.ADSENSE_CLIENT||'',slot=process.env.ADSENSE_SLOT||'',cmp=process.env.CMP_SCRIPT_URL||'';
-const ads=Boolean(publisher||slot||cmp);
-if(ads && (!/^ca-pub-\d{16}$/.test(publisher)||!/^\d+$/.test(slot)||!/^https:\/\//.test(cmp))) throw Error('Provide a valid publisher ID, slot and certified CMP script URL together.');
-const config={ads,publisher,slot,cmp,google:process.env.GOOGLE_SITE_VERIFICATION||'',contact:process.env.CONTACT_EMAIL||'skhhe2003@gmail.com'};
+const publisher = process.env.ADSENSE_CLIENT || 'ca-pub-1260998752478544';
+const slot = process.env.ADSENSE_SLOT || '';
+const cmp = process.env.CMP_SCRIPT_URL || '';
+if (!/^ca-pub-\d{16}$/.test(publisher)) throw Error('Invalid AdSense publisher ID');
+if ((slot || cmp) && (!/^\d+$/.test(slot) || !/^https:\/\//.test(cmp))) {
+  throw Error('Manual ads require a valid slot and certified CMP script URL together.');
+}
+const config={publisher,slot,cmp,google:process.env.GOOGLE_SITE_VERIFICATION||'',contact:process.env.CONTACT_EMAIL||'skhhe2003@gmail.com'};
 if(!/^[^\s@?&#"<>]+@[^\s@?&#"<>]+\.[^\s@?&#"<>]+$/.test(config.contact))throw Error('Invalid contact email');
 const scripts={};
 async function bundle(entry,name,define={}){
@@ -68,5 +72,5 @@ await copyFile('site/headers.txt',join(out,'_headers'));
 await put('sitemap.xml',xml+'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+codes.map(l=>'<sitemap><loc>'+origin+'/sitemap-'+l+'.xml</loc></sitemap>').join('')+'</sitemapindex>');
 await put('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n');
 await put('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 · PickMeYou</title><main><h1>404 · Page not found</h1><p>PickMeYou</p>'+codes.map(l=>'<a lang="'+l+'" href="'+pagePath(l,'roulette')+'">'+languages[l]+'</a>').join(' · ')+'</main></html>');
-if(ads)await put('ads.txt','google.com, '+publisher.slice(3)+', DIRECT, f08c47fec0942fa0\n');
+await put('ads.txt','google.com, '+publisher.slice(3)+', DIRECT, f08c47fec0942fa0\n');
 console.log('Built '+codes.length*pages.length+' localized pages and '+codes.length+' language sitemaps.');

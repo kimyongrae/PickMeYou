@@ -23,7 +23,9 @@ export function render({lang,page,books,editorial,messages,template,scripts,styl
   const schema = {'@context':'https://schema.org','@type':tool?'WebApplication':({about:'AboutPage',contact:'ContactPage'}[page] || 'WebPage'),
     name:title,url:absolute,description,inLanguage:lang,isPartOf:{'@type':'WebSite',name:brand,url:origin+'/'},
     ...(tool?{applicationCategory:'UtilitiesApplication',operatingSystem:'Web',browserRequirements:'JavaScript',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}:{})};
+  const autoAds = tool && !config.slot;
   const head = `<title>${escape(fullTitle)}</title>
+<meta name="google-adsense-account" content="${config.publisher}">
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${absolute}">
 ${alt}
@@ -36,7 +38,8 @@ ${page==='roulette' ? '<meta name="naver-site-verification" content="067ce825069
 ${config.google && page==='roulette' ? '<meta name="google-site-verification" content="'+escape(config.google)+'">' : ''}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="${style}">
-${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></script>' : ''}
+${config.cmp ? '<script defer src="'+escape(config.cmp)+'"></script>' : ''}
+${autoAds ? `<template id="auto-ads"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.publisher}" crossorigin="anonymous"></script></template>` : ''}
 <script type="module" src="${scripts.client}"></script>${tool ? '<script type="module" src="'+scripts[lang]+'"></script>' : ''}`;
   const nav = ['roulette','names','numbers'].map(id=>`<a href="${path(id==='numbers'?'dice':id)}" data-mode="${id}" ${mode===id?'aria-current="page"':''}>${art(pictures[id]||'dice',24)}${m[id]}</a>`).join('');
   const langLinks = Object.entries(languages).map(([l,name])=>`<option lang="${l}" value="${pagePath(l,page)}" ${l===lang?'selected':''}>${name}</option>`).join('');
@@ -64,9 +67,13 @@ ${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></scrip
     const tag=number?'a':'div',href=number?' href="'+path(id)+'"':'';
     return '<'+tag+href+' class="preset-card"><span class="preset-picture">'+art(image,40)+'</span><span class="preset-copy"><strong>'+m[id]+'</strong></span></'+tag+'>';
   }).join('');
-  const privacyContact = page==='privacy'?`<p>${e.privacyContact} · <a class="contact-link" href="mailto:${config.contact}">${config.contact}</a></p>`:'';
+  const privacyDetails = page === 'privacy' ? `
+<p>${e.adsPrivacy} <a class="contact-link" href="https://policies.google.com/technologies/partner-sites?hl=${lang}">${e.adsPrivacyLink}</a></p>
+<p>${e.googleAnalyticsPrivacy}</p>
+${consent}
+<p>${e.privacyContact} · <a class="contact-link" href="mailto:${config.contact}">${config.contact}</a></p>` : '';
   const contact = page==='contact'?`<a class="contact-link" href="mailto:${config.contact}?subject=PickMeYou">${e.email}</a>`:'';
-  const ad = tool && config.ads ? `<aside class="ad-space" aria-label="${e.ad}"><small>${e.ad}</small><ins class="adsbygoogle" data-ad-client="${config.publisher}" data-ad-slot="${config.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`:'';
+  const ad = tool && config.slot ? `<aside class="ad-space" aria-label="${e.ad}"><small>${e.ad}</small><ins class="adsbygoogle" data-ad-client="${config.publisher}" data-ad-slot="${config.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`:'';
   const workspace = tool ? `<h1 id="page-title" class="sr-only">${escape(title)}</h1>
 <div class="workspace"><section class="play-board" id="board" aria-labelledby="page-title" tabindex="-1" data-mode="${mode}" data-game="${number?page:''}">
 <div class="scenery" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b><b></b><b></b></div>
@@ -75,7 +82,7 @@ ${config.ads && config.cmp ? '<script defer src="'+escape(config.cmp)+'"></scrip
 <noscript>${e.noscript}</noscript></section><section class="settings" id="settings" aria-label="${m.settings}"><div class="settings-heading"><div class="panel-title"><h2>${panel}</h2></div></div>${preview}<div class="round-options">${m[number?'excludeNumbers':'excludeEntries']}</div></section></div>
 <section class="presets" aria-labelledby="presets-title"><h2 id="presets-title"><span>${presetTitle}</span></h2><div class="preset-grid" id="preset-grid">${staticPresets}</div></section>
 <article class="tool-guide"><section><h2>${e.how}</h2><p>${escape(description)}</p><p>${escape(article.how)}</p></section><section><h2>${e.faq}</h2><details><summary>${escape(article.question)}</summary><p>${escape(article.answer)}</p></details></section></article>${ad}` :
-`<article class="info-card"><h1 id="page-title">${escape(title)}</h1><p>${escape(description)}</p>${page==='privacy'?'<p>'+e.googleAnalyticsPrivacy+'</p>'+consent:''}${privacyContact}${contact}</article>`;
+`<article class="info-card"><h1 id="page-title">${escape(title)}</h1><p>${escape(description)}</p>${privacyDetails}${contact}</article>`;
   const fields={lang,page,mode,game:number?page:'',skip:e.skip,head,home:path('roulette'),homeLabel:m.home,brand:lang==='ko'?'픽미<b>유</b>':'PickMe<b>You</b>',tools:m.tools,nav,languageSelect,historyButton,content:workspace,footer,dialogs};
   return template.replace(/\{\{(\w+)\}\}/g,(_,key)=>fields[key]);
 }

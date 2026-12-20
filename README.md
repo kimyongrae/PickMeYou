@@ -56,7 +56,9 @@ Node.js 22.12 이상에서 `npm ci`, `npm run build`, `npm test`를 순서대로
 
 로컬 미리보기 방문은 운영 통계에서 제외됩니다. `npm run test:browser`는 운영 주소를 로컬 빌드로 연결한 독립 브라우저에서도 동의와 철회를 검증합니다. `CF_BEACON_FIXTURE`에 Cloudflare 공식 `beacon.min.js`의 로컬 경로를 지정하면 실제 비콘이 생성한 페이지 측정 요청까지 확인합니다. 테스트 브라우저 안에서 수집 요청을 가로채므로 대시보드에 테스트 방문이 쌓이지 않습니다.
 
-AdSense를 사용할 때는 승인된 `ADSENSE_CLIENT`, `ADSENSE_SLOT`, 게시자 사이트에 등록한 인증 CMP의 `CMP_SCRIPT_URL`을 빌드 환경에 함께 지정합니다. 광고 게재 전 대상 지역별 동의·선택 철회 메시지를 CMP에서 설정하고 개인정보처리방침을 운영 환경에 맞게 검토하세요. 설정 시 ads.txt와 크기가 예약된 광고 영역이 생기고 유효한 동의 신호가 있어야 광고를 요청합니다. AdSense 승인과 광고 노출은 별도 절차입니다.
+빌드 시 AdSense 게시자 ID(`ca-pub-1260998752478544`, `ADSENSE_CLIENT`로 변경 가능)를 인증 메타 태그와 `ads.txt`에 반영합니다. 운영 도메인의 추첨 페이지에서만 자동 광고 스크립트를 불러옵니다. 리디렉션 중이거나 DNT/GPC가 켜져 있으면 건너뜁니다. AdSense에서 `dayrvia.com`의 승인 상태와 자동 광고 설정을 확인하고 ‘개인정보 보호 및 메시지’에서 지역별 동의 메시지를 설정하세요.
+
+수동 광고를 쓰려면 `ADSENSE_SLOT`과 인증 CMP의 `CMP_SCRIPT_URL`을 함께 지정하세요. 이 경우 CMP에서 동의 신호를 받은 뒤 지정한 광고 단위를 요청합니다.
 
 `GOOGLE_SITE_VERIFICATION`은 URL 접두어 속성용 선택 설정입니다. 기존 상위 도메인의 Google DNS 인증은 배포와 독립적입니다. 네이버·Bing 인증 태그는 초기 HTML에 있습니다. 관리 권한을 가진 계정에서 `https://pickmeyou.dayrvia.com/sitemap.xml`을 제출할 수 있습니다. 문의 주소는 운영사의 공개 연락처를 기본값으로 쓰고 `CONTACT_EMAIL`로 변경할 수 있습니다.
 

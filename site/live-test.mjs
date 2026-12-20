@@ -14,6 +14,12 @@ async function pageCheck(path,lang,page) {
  return html;
 }
 const home=await pageCheck('/','ko','roulette');
+const publisher = process.env.ADSENSE_CLIENT || 'ca-pub-1260998752478544';
+assert.ok(home.includes('<meta name="google-adsense-account" content="'+publisher+'">'));
+const ads = await get('/ads.txt');
+assert.equal(ads.status,200);
+assert.match(ads.headers.get('content-type'),/^text\/plain/);
+assert.equal((await ads.text()).trim(),'google.com, '+publisher.slice(3)+', DIRECT, f08c47fec0942fa0');
 assert.ok(!home.includes('class="related"') && !home.includes('/rss.xml'));
 for(const marker of ['067ce825069cbb3bf0c4831953c4faf6d871d135','1B679955FB88C4882191A16103CA7FAA'])assert.ok(home.includes(marker));
 for(const lang of Object.keys(languages))await Promise.all(pages.map(page=>pageCheck(pagePath(lang,page),lang,page)));

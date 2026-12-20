@@ -50,6 +50,23 @@ test('sitemap index, all alternates, robots and initial HTML verification tokens
  assert.ok(!read('robots.txt').includes('Disallow: /'));
  assert.ok(read('index.html').includes('067ce825069cbb3bf0c4831953c4faf6d871d135'));assert.ok(read('index.html').includes('1B679955FB88C4882191A16103CA7FAA'));
 });
+test('AdSense publisher and ads.txt agree across languages and aliases',()=>{
+  const publisher = process.env.ADSENSE_CLIENT || 'ca-pub-1260998752478544';
+  assert.equal(read('ads.txt').trim(), 'google.com, '+publisher.slice(3)+', DIRECT, f08c47fec0942fa0');
+  for (const lang of Object.keys(languages)) {
+    for (const page of pages) {
+      const html = read(fileFor(pagePath(lang,page)));
+      const head = html.split('</head>')[0];
+      assert.ok(head.includes('<meta name="google-adsense-account" content="'+publisher+'">'));
+      const auto = games.includes(page) && !process.env.ADSENSE_SLOT;
+      assert.equal(head.split('adsbygoogle.js?client='+publisher).length-1, Number(auto));
+      assert.equal(html.includes('data-ad-slot='), games.includes(page) && !auto);
+      if (page === 'privacy') assert.ok(html.includes('Google AdSense') && html.includes('partner-sites?hl='+lang));
+    }
+  }
+  for (const file of ['index.html','roulette.html','numbers.html','names.html']) assert.ok(read(file).includes(publisher));
+  assert.ok(!read('404.html').includes(publisher));
+});
 test('old shared URLs keep the game and language',()=>{
  for(const [from,to] of [['/roulette?lang=en-GB','/en/roulette'],['/numbers?game=cards&lang=fr-CA','/fr/cards'],['/?lang=ja','/ja/roulette'],['/ko/roulette',null],['/numbers?game=unknown','/ko/dice'],['/typo',null]])assert.equal(legacyTarget(new URL(from,origin)),to)
 });

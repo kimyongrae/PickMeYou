@@ -109,6 +109,11 @@ function bindConsent(input, key, apply) {
 }
 bindConsent(choice, consentKey, applyConsent);
 bindConsent(googleChoice, gaConsentKey, applyGoogleConsent);
+// Activate the Auto ads tag only on the final production page.
+const autoAds = document.querySelector('#auto-ads');
+if (autoAds && location.origin === origin && !redirecting && !privacySignal) {
+  autoAds.replaceWith(document.importNode(autoAds.content, true));
+}
 const slot = document.querySelector('[data-ad-client]');
 if (slot && typeof window.__tcfapi === 'function') {
   window.__tcfapi('addEventListener', 2, (tc, ok) => {
