@@ -13,6 +13,55 @@
     "question": "¿Qué pasa si dos personas se llaman igual?",
     "answer": "Añade una inicial o un grupo para distinguirlas. La exclusión usa el nombre tal como lo escribes."
   },
+  "menu": {
+    "title": "Ruleta para elegir el almuerzo",
+    "description": "Elige qué comer hoy entre seis platos, como pizza, sushi y pasta.",
+    "how": "Quita lo que hoy no se pueda pedir y añade el plato del día de tu restaurante favorito.",
+    "question": "¿Cómo puedo variar el menú de la semana?",
+    "answer": "Activa «Excluir opciones ya sorteadas» el lunes y gira la ruleta una vez al día en el mismo navegador."
+  },
+  "cafe": {
+    "title": "Ruleta de bebidas de cafetería",
+    "description": "Elige entre seis bebidas, desde un café americano hasta una limonada.",
+    "how": "Si también quieres decidir la temperatura, añade el café con leche caliente y el frío por separado.",
+    "question": "¿Cómo elegimos dos bebidas distintas?",
+    "answer": "Activa la exclusión antes de girar. Así la primera bebida sale de la ruleta y la segunda será diferente."
+  },
+  "choice": {
+    "title": "Ruleta de sí o no",
+    "description": "La ruleta empieza con dos mitades iguales. Tanto el sí como el no tienen un 50 % de probabilidad.",
+    "how": "Haz una pregunta como «¿Salgo a pasear?» o cambia las respuestas por dos planes, como paseo y cine.",
+    "question": "¿Por qué queda una sola respuesta?",
+    "answer": "Al excluir las opciones sorteadas se elimina la primera respuesta. Desactiva esa opción para conservar las dos en cada giro."
+  },
+  "personal": {
+    "title": "Elegir a una persona para una tarea",
+    "description": "Sortea quién toma notas o dirige la reunión de hoy.",
+    "how": "Escribe un nombre por fila, quita a quienes falten y añade una inicial si hay nombres repetidos.",
+    "question": "¿Cómo elijo a dos personas distintas?",
+    "answer": "Excluye las opciones ya sorteadas antes de empezar y haz dos sorteos seguidos."
+  },
+  "group": {
+    "title": "Sorteo de turnos por grupos",
+    "description": "Elige cuál de los seis grupos empieza la actividad de clase.",
+    "how": "Ajusta la cantidad de grupos y excluye los que ya salieron. Sigue sorteando hasta asignar todos los turnos.",
+    "question": "¿Tienen ventaja los grupos más grandes?",
+    "answer": "Cada grupo tiene la misma probabilidad si su nombre aparece una sola vez, sin importar cuántas personas lo formen."
+  },
+  "team": {
+    "title": "Sorteo de enfrentamientos entre equipos",
+    "description": "Elige los equipos de dos en dos para organizar los partidos de la primera ronda.",
+    "how": "Cambia los colores por los nombres de los equipos. Excluye los que ya salieron y forma un partido con cada pareja.",
+    "question": "¿Y si hay un número impar de equipos?",
+    "answer": "Sortea primero qué equipo pasa directamente a la siguiente ronda. Forma las parejas con los demás."
+  },
+  "speech": {
+    "title": "Sorteo del orden de las presentaciones",
+    "description": "Elige quién expone a continuación al terminar cada presentación.",
+    "how": "Sustituye los números por nombres y excluye las opciones ya sorteadas antes de la primera exposición.",
+    "question": "¿Se puede continuar después del descanso?",
+    "answer": "Abre la página en el mismo navegador y dispositivo. Si conservas los datos guardados, quienes ya hablaron seguirán fuera del sorteo."
+  },
   "dice": {
     "title": "Dado virtual | Tirar un dado de seis caras",
     "description": "Lanza un dado para un juego de mesa, una actividad en clase o un desempate.",

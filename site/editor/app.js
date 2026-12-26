@@ -11,7 +11,14 @@ const preview = document.querySelector('#preview');
 
 const groups = {
   roulette: '룰렛',
+  menu: '점심 메뉴',
+  cafe: '카페 음료',
+  choice: '예 또는 아니요',
   names: '이름 추첨',
+  personal: '개인 추첨',
+  group: '모둠 추첨',
+  team: '팀 추첨',
+  speech: '발표자 추첨',
   dice: '주사위',
   lotto: '로또 번호',
   cards: '숫자 카드',

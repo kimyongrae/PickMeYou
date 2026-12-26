@@ -2,8 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {XMLValidator,XMLParser} from 'fast-xml-parser';
-import {languages,pages,games,pagePath,origin,legacyTarget} from './routes.js';
-import {messages,europeanPortuguese} from '../messages.js';
+import {languages,pages,mainGames,games,pagePath,origin,legacyTarget} from './routes.js';
+import {builtIns,messages,europeanPortuguese} from '../messages.js';
+import {presets} from './presets.js';
+import {escape} from './render.mjs';
+import {loadCopy,readOverrides} from './copy.mjs';
 const read=file=>readFileSync('dist/'+file,'utf8');
 const xml=file=>{const raw=read(file);assert.equal(XMLValidator.validate(raw),true);return new XMLParser().parse(raw)};
 const fileFor=path=>path==='/'?'index.html':path.slice(1)+(path.split('/').pop().includes('.')?'':'.html');
@@ -16,7 +19,7 @@ test('Translated controls and regional overrides preserve placeholders',()=>{
     }
   }
 });
-test('63 standalone pages: metadata, headings, language pairs, structured data, accessible internal links',()=>{
+test('Standalone pages: metadata, headings, language pairs, structured data, accessible internal links',()=>{
   const titles=new Set(),descriptions=new Set(),headings=new Set();
   for(const lang of Object.keys(languages)){
     assert.deepEqual(Object.keys(messages[lang]).sort(),Object.keys(messages.en).sort());
@@ -39,6 +42,32 @@ test('63 standalone pages: metadata, headings, language pairs, structured data, 
     }
   }
 });
+test('Game pages share code, preload one dictionary and show the correct preset before startup', async () => {
+  const {data} = await loadCopy(await readOverrides(process.env.PICKMEYOU_COPY_FILE));
+  const scripts = new Set();
+  for (const lang of Object.keys(languages)) {
+    for (const page of games) {
+      const html = read(fileFor(pagePath(lang,page)));
+      const script = html.match(/src="(\/static\/game-[^"]+\.js)"/)?.[1];
+      assert.ok(script, page);
+      scripts.add(script);
+      const dictionaries = [...html.matchAll(/id="messages" href="\/static\/messages-(\w+)-/g)];
+      assert.deepEqual(dictionaries.map(match=>match[1]), [lang]);
+    }
+    for (const [mode,choices] of Object.entries(presets)) {
+      for (const {theme,values} of choices) {
+        const html = read(fileFor(pagePath(lang,theme)));
+        assert.ok(html.includes('data-mode="'+mode+'"'));
+        const preview = [...html.matchAll(/<span class="entry-art"><\/span>([^<]*)<\/li>/g)];
+        assert.deepEqual(preview.map(match=>match[1]), values.map(value=>{
+          const [key,n] = builtIns.get(value);
+          return escape(data.interface[lang][key].replace('{n}',n));
+        }));
+      }
+    }
+  }
+  assert.equal(scripts.size, 1);
+});
 test('HTML links from the homepage reach every canonical page without JavaScript', () => {
   const codes = Object.keys(languages);
   const expected = new Set(codes.flatMap(lang => pages.map(page => pagePath(lang, page))));
@@ -55,7 +84,7 @@ test('HTML links from the homepage reach every canonical page without JavaScript
       assert.ok(links.includes(pagePath(code, page)), path + ' missing translation ' + code);
     }
     if (page === 'about') {
-      for (const game of games) assert.ok(links.includes(pagePath(lang, game)));
+      for (const game of mainGames) assert.ok(links.includes(pagePath(lang, game)));
     }
   }
   visited.delete('/');

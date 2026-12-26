@@ -1,6 +1,9 @@
+import {presetModes} from './presets.js';
+
 export const origin = 'https://pickmeyou.dayrvia.com';
 export const languages = {ko:'한국어', en:'English', ja:'日本語', de:'Deutsch', es:'Español', fr:'Français', pt:'Português'};
-export const games = ['roulette','names','dice','lotto','cards'];
+export const mainGames = ['roulette','names','dice','lotto','cards'];
+export const games = [...mainGames, ...Object.keys(presetModes)];
 export const information = ['about','privacy','terms','contact'];
 export const pages = [...games, ...information];
 export const shortPages = [...pages, 'numbers'];

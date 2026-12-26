@@ -13,6 +13,55 @@
     "question": "Was mache ich bei gleichen Namen?",
     "answer": "Ergänze ein Kürzel wie Alex R und Alex S. Für den Ausschluss zählt der eingegebene Name."
   },
+  "menu": {
+    "title": "Glücksrad fürs Mittagessen",
+    "description": "Was gibt es heute zu Mittag? Dreh das Rad mit sechs Gerichten, darunter Pizza, Sushi und Pasta.",
+    "how": "Streiche Gerichte, die es heute nicht gibt, und ergänze das Tagesangebot deiner Kantine.",
+    "question": "Wie bekomme ich mehr Abwechslung in die Woche?",
+    "answer": "Aktiviere am Montag „Gezogene Einträge ausschließen“ und drehe jeden Tag einmal im selben Browser."
+  },
+  "cafe": {
+    "title": "Getränkerad fürs Café",
+    "description": "Vom Americano bis zur Limonade stehen sechs Getränke zur Wahl.",
+    "how": "Trage heißen Latte und Iced Latte getrennt ein, wenn das Rad auch die Temperatur bestimmen soll.",
+    "question": "Wie können wir zu zweit verschiedene Getränke probieren?",
+    "answer": "Schließt gezogene Einträge vor dem ersten Dreh aus. Dann bekommt beim zweiten Dreh ein anderes Getränk den Zuschlag."
+  },
+  "choice": {
+    "title": "Ja-oder-Nein-Rad",
+    "description": "Auf dem Rad sind Ja und Nein gleich groß. Beide Antworten haben anfangs eine Chance von 50 %.",
+    "how": "Frag zum Beispiel „Gehe ich spazieren?“ oder ersetze die Antworten durch zwei Pläne wie Kino und Spaziergang.",
+    "question": "Warum bleibt nur eine Antwort übrig?",
+    "answer": "Wenn du gezogene Einträge ausschließt, entfällt die erste Antwort. Schalte die Option für gleiche Chancen bei jedem Dreh aus."
+  },
+  "personal": {
+    "title": "Eine Person für eine Aufgabe auslosen",
+    "description": "Lose aus, wer heute das Protokoll schreibt oder die Sitzung leitet.",
+    "how": "Trage pro Zeile eine Person ein. Entferne Abwesende und ergänze bei gleichen Vornamen die Initialen.",
+    "question": "Wie wähle ich zwei verschiedene Personen aus?",
+    "answer": "Schließe gezogene Einträge vor der ersten Ziehung aus und ziehe zweimal."
+  },
+  "group": {
+    "title": "Gruppenreihenfolge auslosen",
+    "description": "Bestimme, welche der sechs Gruppen mit der Aufgabe beginnt.",
+    "how": "Passe die Liste an deine Klasse an. Schließe gezogene Gruppen aus und ziehe weiter, bis die Reihenfolge feststeht.",
+    "question": "Sind größere Gruppen im Vorteil?",
+    "answer": "Jede Gruppe hat die gleiche Chance, wenn ihr Name genau einmal in der Liste steht."
+  },
+  "team": {
+    "title": "Teams für die erste Runde auslosen",
+    "description": "Ziehe jeweils zwei Teams, um die Begegnungen der ersten Runde festzulegen.",
+    "how": "Ersetze die Farben durch Teamnamen. Schließe gezogene Einträge aus und ordne je zwei aufeinanderfolgende Teams einem Spiel zu.",
+    "question": "Was passiert bei einer ungeraden Anzahl von Teams?",
+    "answer": "Lose zuerst ein Freilos aus. Ziehe dann die Paarungen aus den übrigen Teams."
+  },
+  "speech": {
+    "title": "Reihenfolge der Vorträge auslosen",
+    "description": "Ziehe nach jedem Vortrag die Person, die als Nächstes an der Reihe ist.",
+    "how": "Ersetze die Nummern durch Namen und schließe gezogene Einträge vor dem ersten Vortrag aus.",
+    "question": "Können wir nach der Pause weitermachen?",
+    "answer": "Öffne die Seite im selben Browser auf demselben Gerät. Solange die Daten gespeichert sind, bleiben bisherige Vortragende ausgeschlossen."
+  },
   "dice": {
     "title": "Online würfeln mit einem sechsseitigen Würfel",
     "description": "Würfle für Brettspiele, Unterricht oder die Startreihenfolge mit einem sechsseitigen Würfel.",

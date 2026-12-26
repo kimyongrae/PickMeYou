@@ -13,6 +13,55 @@
     "question": "How do I handle two people with the same name?",
     "answer": "Add initials or a group, such as Alex R and Alex S. The exclusion setting tracks the text you enter."
   },
+  "menu": {
+    "title": "Lunch wheel · What should I eat?",
+    "description": "Spin to pick lunch from six ideas, including pizza, sushi and pasta.",
+    "how": "Remove dishes you can’t order today. Add a favorite restaurant or a daily special, then spin.",
+    "question": "Can I plan a week of different lunches?",
+    "answer": "Turn on “Exclude drawn entries” on Monday. Spin once a day in the same browser and previous picks will stay off the wheel."
+  },
+  "cafe": {
+    "title": "Café drink wheel",
+    "description": "Choose your next drink from six café favorites, from an americano to a lemonade.",
+    "how": "To choose the temperature too, put hot and iced versions on separate slices.",
+    "question": "How can two friends try different drinks?",
+    "answer": "Exclude drawn entries before the first spin. Take one turn each and the first drink won’t come up again."
+  },
+  "choice": {
+    "title": "Yes or no wheel",
+    "description": "Get a random yes or no with two equal slices. Each answer starts with a 50% chance.",
+    "how": "Ask “Should I go for a walk?” or replace the answers with two plans, such as a walk and a movie.",
+    "question": "Why is there only one answer left?",
+    "answer": "Excluding drawn entries removes the first answer. Leave that setting off for even odds on every spin."
+  },
+  "personal": {
+    "title": "Pick a person for a task",
+    "description": "Draw one person to lead a meeting, take notes or handle today’s cleanup.",
+    "how": "Use one row per person. Remove anyone who’s away and add initials for people with the same name.",
+    "question": "How do I pick two different helpers?",
+    "answer": "Exclude drawn entries before the first draw, then pick twice. Keep it on to give everyone a turn."
+  },
+  "group": {
+    "title": "Random group picker for class",
+    "description": "Choose which of six groups starts an activity. Adjust the list to fit your class.",
+    "how": "Enter each group once. To set the full order, exclude drawn entries and keep picking until every group has a turn.",
+    "question": "Do larger groups have better odds?",
+    "answer": "Each row has the same chance. Give every group one row to keep the odds equal regardless of size."
+  },
+  "team": {
+    "title": "Team draw for matchups",
+    "description": "Draw two teams at a time to decide who plays whom in the first round.",
+    "how": "Replace the color labels with team names. Exclude drawn entries, then pair the first two picks, the next two and so on.",
+    "question": "What if there’s an odd number of teams?",
+    "answer": "Draw one team for a bye first. Keep that team excluded while you draw the remaining pairs."
+  },
+  "speech": {
+    "title": "Random presentation order",
+    "description": "Pick the next speaker from your list as each presentation ends.",
+    "how": "Replace the numbered entries with names and exclude drawn entries before the first talk. Draw again when the next speaker is due.",
+    "question": "Can we continue after a break?",
+    "answer": "Reopen this page in the same browser on the same device. Previous speakers stay excluded as long as the browser keeps the saved data."
+  },
   "dice": {
     "title": "Online dice roller",
     "description": "Roll a six-sided die online to start a board game or break a tie. The recent rolls show what each player rolled.",

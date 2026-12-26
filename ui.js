@@ -233,21 +233,6 @@ export const games = {
   cards: { title: t('cards'), detail: t('cardDetail'), play: t('flip'), busy: t('dealing'), panel: t('numberCards'), range: [1, 100], icon: '🃏' },
 };
 
-export const presets = {
-  roulette: [
-    { title: t('menu'), icon: '🍔', values: ['피자', '햄버거', '초밥', '치킨', '파스타', '떡볶이'] },
-    { title: t('cafe'), icon: '☕', values: ['아메리카노', '카페라테', '말차라테', '밀크티', '레모네이드', '핫초코'] },
-    { title: t('choice'), icon: '🎲', values: ['YES', 'NO'] },
-  ],
-  names: [
-    { theme: 'personal', title: t('personal'), values: ['지민', '서연', '민준', '서준', '지우', '유진'] },
-    { theme: 'group', title: t('group'), values: ['1모둠', '2모둠', '3모둠', '4모둠', '5모둠', '6모둠'] },
-    { theme: 'team', title: t('team'), values: ['레드 팀', '블루 팀', '그린 팀', '옐로 팀'] },
-    { theme: 'speech', title: t('speech'), values: ['발표자 1', '발표자 2', '발표자 3', '발표자 4'] },
-  ],
-
-};
-
 const pipPositions = [[], [5], [1,9], [1,5,9], [1,3,7,9], [1,3,5,7,9], [1,3,4,6,7,9]];
 export function pips(face) {
   return pipPositions[face].map(position => '<i style="grid-area:' + (1 + Math.floor((position - 1) / 3)) + ' / ' + (1 + (position - 1) % 3) + '"></i>').join('');

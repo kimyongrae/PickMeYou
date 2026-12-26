@@ -1,4 +1,5 @@
-import {readFile,writeFile,mkdir,readdir,copyFile,rm} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,readdir,stat,copyFile,rm} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import {basename,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
@@ -46,8 +47,14 @@ async function bundle(entry,name,define={}){
 }
 const {src:style}=await bundle('style.css','site');
 scripts.client=(await bundle('site/client.js','client')).src;
+// A string define stays inline instead of creating a separate data chunk for the wheel.
+scripts.game=await bundle('app.js','game',{ENTRY_KEYS_JSON:JSON.stringify(JSON.stringify([...builtIns]))});
 for(const lang of codes){
- scripts[lang]=await bundle('app.js','game-'+lang,{PAGE_LANGUAGE:JSON.stringify(lang),PAGE_MESSAGES:JSON.stringify(messages[lang]),PT_VARIANTS:JSON.stringify(lang==='pt'?messages['pt-PT']:{}),ENTRY_KEYS:JSON.stringify([...builtIns])});
+ const copy = {messages:messages[lang], variants:lang==='pt'?messages['pt-PT']:{}};
+ const source = 'export default ' + JSON.stringify(copy) + ';';
+ const hash = createHash('sha256').update(source).digest('hex').slice(0,16);
+ scripts[lang] = '/static/messages-' + lang + '-' + hash + '.js';
+ await put(scripts[lang],source);
 }
 await mkdir(join(out,'assets/clay'),{recursive:true});
 const navIcons = new Set(['wheel','ticket','dice']);
@@ -86,9 +93,25 @@ for (const name of shortPages) {
   const page = name === 'numbers' ? 'dice' : name;
   await copyFile(join(out, 'ko', page+'.html'), join(out, name+'.html'));
 }
-await copyFile('site/headers.txt',join(out,'_headers'));
+const htmlHeaders = [...codes.map(code=>code+'/*'), ...shortPages]
+  .map(route => '/'+route+'\n  Cache-Control: public, max-age=0, must-revalidate, no-transform');
+await put('_headers', (await read('site/headers.txt'))+htmlHeaders.join('\n')+'\n');
 await put('sitemap.xml',xml+'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+codes.map(l=>'<sitemap><loc>'+origin+'/sitemap-'+l+'.xml</loc></sitemap>').join('')+'</sitemapindex>');
 await put('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n');
 await put('404.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 · PickMeYou</title><main><h1>404 · Page not found</h1><p>PickMeYou</p>'+codes.map(l=>'<a lang="'+l+'" href="'+pagePath(l,'roulette')+'">'+languages[l]+'</a>').join(' · ')+'</main></html>');
 await put('ads.txt','google.com, '+publisher.slice(3)+', DIRECT, f08c47fec0942fa0\n');
 console.log('Built '+codes.length*pages.length+' localized pages and '+codes.length+' language sitemaps.');
+
+// Enforce the Pages Free limits on the final upload, including short paths and media.
+const files = (await readdir(out,{recursive:true,withFileTypes:true}))
+  .filter(file => file.isFile() && file.name !== '_headers');
+if (files.length > 20000) throw Error('Pages Free file limit exceeded: '+files.length);
+let total = 0, largest = 0;
+for (const file of files) {
+  const path = join(file.parentPath,file.name);
+  const {size} = await stat(path);
+  if (size > 25 * 1024 * 1024) throw Error('Pages asset exceeds 25 MiB: '+path);
+  total += size;
+  largest = Math.max(largest,size);
+}
+console.log('Pages Free: '+files.length+'/20000 files, '+total+' bytes, largest asset '+largest+' bytes.');

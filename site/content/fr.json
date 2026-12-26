@@ -13,6 +13,55 @@
     "question": "Comment distinguer deux personnes de même prénom ?",
     "answer": "Ajoutez une initiale ou un groupe. L’exclusion se base sur le texte exact de chaque entrée."
   },
+  "menu": {
+    "title": "Roue du déjeuner",
+    "description": "Pizza, sushis ou pâtes ? Faites tourner la roue pour choisir parmi six idées de repas.",
+    "how": "Retirez les plats indisponibles et ajoutez le plat du jour de votre restaurant préféré.",
+    "question": "Comment varier les repas de la semaine ?",
+    "answer": "Activez « Exclure les options déjà tirées » le lundi et faites tourner la roue une fois par jour dans le même navigateur."
+  },
+  "cafe": {
+    "title": "Roue des boissons du café",
+    "description": "Choisissez parmi six boissons, de l’americano à la limonade.",
+    "how": "Pour laisser aussi le hasard décider de la température, inscrivez le latte chaud et le latte glacé sur deux cases.",
+    "question": "Comment goûter deux boissons différentes à deux ?",
+    "answer": "Excluez les options déjà tirées avant le premier tour. La première boisson disparaîtra de la roue pour le second tour."
+  },
+  "choice": {
+    "title": "Roue du oui ou non",
+    "description": "Au départ, le oui et le non occupent chacun une moitié de la roue et ont une chance sur deux de sortir.",
+    "how": "Posez une question comme « On va se promener ? » ou remplacez les réponses par deux idées de sortie.",
+    "question": "Pourquoi reste-t-il une seule réponse ?",
+    "answer": "L’exclusion retire la première réponse. Désactivez cette option pour garder les deux possibilités à chaque tour."
+  },
+  "personal": {
+    "title": "Tirer une personne au sort pour une tâche",
+    "description": "Désignez la personne qui animera la réunion ou prendra des notes aujourd’hui.",
+    "how": "Inscrivez un prénom par ligne, retirez les absents et ajoutez une initiale en cas d’homonymie.",
+    "question": "Comment choisir deux personnes différentes ?",
+    "answer": "Excluez les options déjà tirées avant de commencer, puis faites deux tirages de suite."
+  },
+  "group": {
+    "title": "Tirage de l’ordre des groupes",
+    "description": "Choisissez lequel des six groupes commencera l’activité en classe.",
+    "how": "Adaptez le nombre de groupes, puis excluez ceux qui ont déjà eu leur tour jusqu’à obtenir l’ordre complet.",
+    "question": "Les grands groupes ont-ils plus de chances ?",
+    "answer": "Chaque groupe a la même chance si son nom figure une seule fois dans la liste, quel que soit son effectif."
+  },
+  "team": {
+    "title": "Tirage des matchs entre équipes",
+    "description": "Tirez les équipes deux par deux pour organiser les matchs du premier tour.",
+    "how": "Remplacez les couleurs par les noms des équipes et excluez les équipes déjà tirées. Chaque paire joue un match.",
+    "question": "Et si le nombre d’équipes est impair ?",
+    "answer": "Tirez d’abord l’équipe qui passera directement au tour suivant. Formez les paires avec les équipes restantes."
+  },
+  "speech": {
+    "title": "Tirage de l’ordre des exposés",
+    "description": "À la fin de chaque exposé, tirez au sort la prochaine personne à prendre la parole.",
+    "how": "Remplacez les numéros par des noms et activez l’exclusion avant le premier exposé.",
+    "question": "Peut-on reprendre après une pause ?",
+    "answer": "Rouvrez la page dans le même navigateur sur le même appareil. Les personnes déjà passées restent exclues si les données sont conservées."
+  },
   "dice": {
     "title": "Dé virtuel à 6 faces – lancer un dé en ligne",
     "description": "Lancez un dé pour un jeu de société, une activité en classe ou pour départager deux joueurs.",

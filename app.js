@@ -1,6 +1,7 @@
 import { entryText, locale, localLink, t } from './i18n.js';
 import { palette } from './palette.js';
-import { artwork, artworkURL, celebrate, games, icon, lottoSlots, modes, numberScene, pips, playDiceRoll, playDrawCue, prepareDrawAudio, presets, wheelClickTrack } from './ui.js';
+import { artwork, artworkURL, celebrate, games, icon, lottoSlots, modes, numberScene, pips, playDiceRoll, playDrawCue, prepareDrawAudio, wheelClickTrack } from './ui.js';
+import { presets, rosterActions } from './site/presets.js';
 
 const $ = selector => document.querySelector(selector);
 const path = document.body.dataset.mode;
@@ -29,7 +30,9 @@ if (!isNumber) {
   if (Object.hasOwn(games, previous)) document.querySelector('.main-nav [data-mode="numbers"]').href = localLink('/numbers?game=' + previous);
 }
 const config = isNumber ? { ...modes.numbers, ...games[game] } : modes[mode];
-const stateKey = isNumber ? 'numbers.' + game : mode;
+const page = document.body.dataset.page;
+const activePreset = presets[mode]?.find(preset => preset.theme === page);
+const stateKey = isNumber ? 'numbers.' + game : mode === 'roulette' && activePreset ? 'roulette.' + page : mode;
 if (isNumber) save('number-game', game);
 
 function escapeHTML(value) {
@@ -42,15 +45,17 @@ function makeEntries(values) {
 }
 function loadState() {
   if (isNumber) return { min: config.range[0], max: config.range[1] };
-  const initial = mode === 'roulette' ? presets.roulette[0].values : presets.names[0].values;
+  const initial = (activePreset || presets[mode][0]).values;
   const saved = read(stateKey, {});
   const entries = cleanEntries(saved.entries, initial);
-  const matched = presets.names.find(preset => entries.length && entries.every(entry => preset.values.includes(entry.label)));
-  const theme = presets.names.some(preset => preset.theme === saved.theme) ? saved.theme : matched?.theme || 'personal';
   if (mode !== 'names') return { entries };
+  const matched = presets.names.find(preset => entries.length && entries.every(entry => preset.values.includes(entry.label)));
+  const previous = presets.names.some(preset => preset.theme === saved.theme) ? saved.theme : matched?.theme || 'personal';
   const rosters = Object.fromEntries(presets.names.map(preset => [preset.theme, cleanEntries(saved.rosters?.[preset.theme], preset.values)]));
-  rosters[theme] = entries;
-  return { entries, theme, rosters };
+  // Older versions stored the last active list separately.
+  if (Array.isArray(saved.entries)) rosters[previous] = entries;
+  const theme = activePreset?.theme || previous;
+  return { entries: rosters[theme], theme, rosters };
 }
 function cleanEntries(list, initial) {
   const legacyPreset = Array.isArray(list) && presets[mode].some(preset =>
@@ -61,7 +66,15 @@ function cleanEntries(list, initial) {
     : makeEntries(initial);
 }
 const state = loadState();
-const persist = () => save(stateKey, state);
+function persist() {
+  if (mode === 'names') {
+    // Another roster may have changed while this page was in the back/forward cache.
+    const {rosters} = loadState();
+    rosters[state.theme] = state.entries;
+    state.rosters = rosters;
+  }
+  save(stateKey, state);
+}
 function roundKey() {
   return 'round.' + stateKey + (mode === 'names' ? '.' + state.theme : '');
 }
@@ -118,7 +131,6 @@ function wheelImage(label) {
   }
   return imageCache.get(url);
 }
-const rosterActions = { personal: 'pickName', group: 'pickGroup', team: 'pickTeam', speech: 'pickSpeaker' };
 function renderRoster() {
   const theme = state.theme;
   $('#board').dataset.roster = theme;
@@ -208,28 +220,28 @@ function renderRoundOptions() {
     ${round.enabled ? '<span class="remaining">' + remainingText(remaining()) + '</span>' : ''}
     ${round.enabled && round.drawn.size ? '<button type="button" class="text-button" id="reset-round">' + th('reset') + '</button>' : ''}`;
 }
-function selectedPreset(preset) {
-  return state.entries.length === preset.values.length && state.entries.every((entry, i) => entry.label === preset.values[i]);
-}
 function renderPresets() {
   if (isNumber) {
-    $('#preset-grid').innerHTML = Object.entries(games).map(([key, item]) =>
-      `<a class="preset-card game-link" href="${localLink('/numbers?game=' + key)}" data-google-vignette="false" ${game === key ? 'aria-current="page"' : ''}><span class="preset-picture" aria-hidden="true">${artwork(key)}</span><span class="preset-copy"><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.detail)}</small></span>${game === key ? icon('check', 'preset-action') : icon('next','preset-action')}</a>`
-    ).join('');
+    for (const [key, item] of Object.entries(games)) {
+      const card = document.querySelector('[data-preset="' + key + '"]');
+      card.querySelector('strong').textContent = item.title;
+      card.querySelector('small').textContent = item.detail;
+    }
     return;
   }
   if (mode === 'roulette') {
     const labels = state.entries.map(entry => entry.label.toUpperCase());
-    $('#board').dataset.topic = labels.some(label => presets.roulette[1].values.includes(label)) ? 'cafe'
-      : labels.some(label => ['YES','NO'].includes(label)) ? 'choice' : 'menu';
+    $('#board').dataset.topic = activePreset?.theme || (labels.some(label => presets.roulette[1].values.includes(label)) ? 'cafe'
+      : labels.some(label => ['YES','NO'].includes(label)) ? 'choice' : 'menu');
   }
-  $('#preset-grid').innerHTML = presets[mode].map((preset, i) => {
-    const selected = mode === 'names' ? state.theme === preset.theme : selectedPreset(preset);
+  for (const {theme, values} of presets[mode]) {
+    const card = document.querySelector('[data-preset="' + theme + '"]');
     const countKey = { personal: 'peopleCount', group: 'groupCount', team: 'teamCount', speech: 'peopleCount' };
-    const detail = th(countKey[preset.theme] || 'count', { n: mode === 'names' ? state.rosters[preset.theme].length : preset.values.length });
-    const picture = artwork(preset.theme || ['햄버거','카페라테','YES'][i]);
-    return `<button class="preset-card" type="button" data-preset="${i}" aria-pressed="${selected}"><span class="preset-picture" aria-hidden="true">${picture}</span><span class="preset-copy"><strong>${escapeHTML(preset.title)}</strong><small>${detail}</small></span>${icon(selected ? 'check' : 'next', 'preset-action')}</button>`;
-  }).join('');
+    const list = mode === 'names' ? state.rosters[theme]
+      : page === theme ? state.entries : read('roulette.' + theme, {}).entries;
+    card.querySelector('strong').textContent = t(theme);
+    card.querySelector('small').textContent = t(countKey[theme] || 'count', { n: Array.isArray(list) ? list.length : values.length });
+  }
 }
 function updatePlay() {
   const ready = remaining() >= (game === 'lotto' ? 6 : 1);
@@ -369,31 +381,6 @@ function endDrag(event) {
 }
 settings.addEventListener('pointerup', endDrag);
 settings.addEventListener('pointercancel', endDrag);
-
-$('#preset-grid').addEventListener('click', event => {
-  const button = event.target.closest('[data-preset]');
-  if (!button || busy) return;
-  const preset = presets[mode][Number(button.dataset.preset)];
-  if (mode === 'names') {
-    state.theme = preset.theme;
-    state.entries = state.rosters[state.theme];
-    round = readRound();
-  } else {
-    state.entries = makeEntries(preset.values);
-    round.drawn.clear();
-    saveRound();
-  }
-  rotation = 0;
-  refreshSettings();
-  const selected = document.querySelector('[data-preset="' + button.dataset.preset + '"]');
-  if ($('#play').getBoundingClientRect().top < 0) {
-    $('#board').scrollIntoView({block:'start'});
-    ($('#play').disabled ? $('#board') : $('#play')).focus({preventScroll:true});
-  } else {
-    selected.focus({preventScroll:true});
-  }
-  $('#announcer').textContent = t('loaded', { name: preset.title });
-});
 
 function recordResult(label, builtIn = false) {
   const history = read('history', []);
@@ -625,7 +612,7 @@ document.addEventListener('keydown', event => {
 $('#play').addEventListener('click', startDraw);
 $('#history-button').addEventListener('click', showHistory);
 
-document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, el.className); });
 settings.setAttribute('aria-label', t('settings'));
 
 document.querySelector('.main-nav [data-mode="' + mode + '"]').setAttribute('aria-current','page');
