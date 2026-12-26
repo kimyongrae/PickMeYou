@@ -24,6 +24,10 @@ export function render({lang,page,books,editorial,messages,template,scripts,styl
     name:title,url:absolute,description,inLanguage:lang,isPartOf:{'@type':'WebSite',name:brand,url:origin+'/'},
     ...(tool?{applicationCategory:'UtilitiesApplication',operatingSystem:'Web',browserRequirements:'JavaScript',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}:{})};
   const autoAds = tool && !config.slot;
+  const preloads = tool ? scripts[lang].imports
+    .filter(dep => !dep.wheelOnly || page === 'roulette')
+    .map(dep => `<link rel="modulepreload" href="${dep.href}">`)
+    .join('\n') : '';
   const head = `<title>${escape(fullTitle)}</title>
 <meta name="google-adsense-account" content="${config.publisher}">
 <meta name="description" content="${escape(description)}">
@@ -38,16 +42,17 @@ ${page==='roulette' ? '<meta name="naver-site-verification" content="067ce825069
 ${config.google && page==='roulette' ? '<meta name="google-site-verification" content="'+escape(config.google)+'">' : ''}
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
 <link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="${style}">
+${preloads}
 ${config.cmp ? '<script defer src="'+escape(config.cmp)+'"></script>' : ''}
 ${autoAds ? `<template id="auto-ads"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${config.publisher}" crossorigin="anonymous"></script></template>` : ''}
-<script type="module" src="${scripts.client}"></script>${tool ? '<script type="module" src="'+scripts[lang]+'"></script>' : ''}`;
-  const nav = ['roulette','names','numbers'].map(id=>`<a href="${path(id==='numbers'?'dice':id)}" data-mode="${id}" ${mode===id?'aria-current="page"':''}>${art(pictures[id]||'dice',24)}${m[id]}</a>`).join('');
+<script type="module" src="${scripts.client}"></script>${tool ? '<script type="module" src="'+scripts[lang].src+'"></script>' : ''}`;
+  const nav = ['roulette','names','numbers'].map(id=>`<a href="${path(id==='numbers'?'dice':id)}" data-google-vignette="false" data-mode="${id}" ${mode===id?'aria-current="page"':''}>${art(pictures[id]||'dice',24)}${m[id]}</a>`).join('');
   const langLinks = Object.entries(languages).map(([l,name])=>`<option lang="${l}" value="${pagePath(l,page)}" ${l===lang?'selected':''}>${name}</option>`).join('');
   const languageSelect = `<div class="language"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 12h18"/></svg><select id="language-select" aria-label="${m.language}">${langLinks}</select></div>`;
-  const infoLinks = information.map(id=>`<a href="${path(id)}">${e[id][0]}</a>`).join('');
+  const infoLinks = information.map(id=>`<a href="${path(id)}" data-google-vignette="false">${e[id][0]}</a>`).join('');
   const translations = Object.entries(languages)
     .filter(([code]) => code !== lang)
-    .map(([code, name]) => `<a lang="${code}" hreflang="${code}" href="${pagePath(code,page)}">${name}</a>`)
+    .map(([code, name]) => `<a lang="${code}" hreflang="${code}" href="${pagePath(code,page)}" data-google-vignette="false">${name}</a>`)
     .join('');
   const consent = `<div class="analytics-choices">
 <label class="privacy-toggle"><input type="checkbox" id="allow-statistics">${e.analytics}</label>
@@ -68,7 +73,7 @@ ${autoAds ? `<template id="auto-ads"><script async src="https://pagead2.googlesy
   const preview = defaults.length ? '<ul class="preview-list item-list">'+defaults.map(s=>'<li class="item-row"><span class="entry-art"></span>'+s+'</li>').join('')+'</ul><div class="add-row preview-add">'+m[page==='names'?'newName':'newEntry']+'</div>' : (page==='dice'?faces:'')+numberRange+recent;
   const staticPresets=(number?['dice','lotto','cards']:page==='names'?['personal','group','team','speech']:['menu','cafe','choice']).map((id,i)=>{
     const image=number||page==='names'?id:['burger','latte','yes'][i];
-    const tag=number?'a':'div',href=number?' href="'+path(id)+'"':'';
+    const tag=number?'a':'div',href=number?' href="'+path(id)+'" data-google-vignette="false"':'';
     return '<'+tag+href+' class="preset-card"><span class="preset-picture">'+art(image,40)+'</span><span class="preset-copy"><strong>'+m[id]+'</strong></span></'+tag+'>';
   }).join('');
   const privacyDetails = page === 'privacy' ? `
@@ -78,7 +83,7 @@ ${consent}
 <p>${e.privacyContact} · <a class="contact-link" href="mailto:${config.contact}">${config.contact}</a></p>` : '';
   const contact = page==='contact'?`<a class="contact-link" href="mailto:${config.contact}?subject=PickMeYou">${e.email}</a>`:'';
   const toolList = page === 'about' ? `<ul class="tool-list">${games.map(id => `
-<li><a href="${path(id)}">${art(pictures[id], 40)}<span><strong>${m[id]}</strong>
+<li><a href="${path(id)}" data-google-vignette="false">${art(pictures[id], 40)}<span><strong>${m[id]}</strong>
 ${escape(books[lang][id].description)}</span></a></li>`).join('')}</ul>` : '';
   const ad = tool && config.slot ? `<aside class="ad-space" aria-label="${e.ad}"><small>${e.ad}</small><ins class="adsbygoogle" data-ad-client="${config.publisher}" data-ad-slot="${config.slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></aside>`:'';
   const workspace = tool ? `<h1 id="page-title" class="sr-only">${escape(title)}</h1>

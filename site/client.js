@@ -6,7 +6,6 @@ if (legacy) {
   params.delete('lang');
   params.delete('game');
   target.search = params.toString();
-  target.hash = location.hash;
   location.replace(target.href);
 }
 const select = document.querySelector('#language-select');
@@ -20,8 +19,22 @@ if (!legacy && location.pathname === '/' && select) {
   const match = choices.find(option => option.lang === preferred);
   if (match && match.lang !== document.documentElement.lang) {
     redirecting = true;
-    location.replace(match.value + location.search + location.hash);
+    location.replace(match.value + location.search);
   }
+}
+function skipToMain() {
+  const main = document.getElementById('main');
+  main.focus({preventScroll:true});
+  main.scrollIntoView({block:'start'});
+}
+const skip = document.querySelector('button.skip');
+skip.addEventListener('click', skipToMain);
+skip.hidden = false;
+const mainFragment = location.hash === '#main';
+const emptyFragment = !location.hash && location.href.endsWith('#');
+if (!redirecting && (mainFragment || emptyFragment)) {
+  if (mainFragment) skipToMain();
+  history.replaceState(history.state, '', location.pathname + location.search);
 }
 function rememberLanguage(lang) {
   try { localStorage.setItem('pickmeyou.language', lang); } catch {}

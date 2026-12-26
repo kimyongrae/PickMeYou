@@ -98,12 +98,21 @@ function remaining() {
   return state.max - state.min + 1 - drawnNumbersInRange().length;
 }
 const imageCache = new Map();
+let pendingImagePaint = false;
+function scheduleWheelPaint() {
+  if (pendingImagePaint) return;
+  pendingImagePaint = true;
+  requestAnimationFrame(() => {
+    pendingImagePaint = false;
+    paintWheel();
+  });
+}
 function wheelImage(label) {
   const url = artworkURL(label);
   if (!url) return null;
   if (!imageCache.has(url)) {
     const image = new Image();
-    image.onload = paintWheel;
+    image.onload = scheduleWheelPaint;
     image.src = url;
     imageCache.set(url, image);
   }
@@ -205,7 +214,7 @@ function selectedPreset(preset) {
 function renderPresets() {
   if (isNumber) {
     $('#preset-grid').innerHTML = Object.entries(games).map(([key, item]) =>
-      `<a class="preset-card game-link" href="${localLink('/numbers?game=' + key)}" ${game === key ? 'aria-current="page"' : ''}><span class="preset-picture" aria-hidden="true">${artwork(key)}</span><span class="preset-copy"><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.detail)}</small></span>${game === key ? icon('check', 'preset-action') : icon('next','preset-action')}</a>`
+      `<a class="preset-card game-link" href="${localLink('/numbers?game=' + key)}" data-google-vignette="false" ${game === key ? 'aria-current="page"' : ''}><span class="preset-picture" aria-hidden="true">${artwork(key)}</span><span class="preset-copy"><strong>${escapeHTML(item.title)}</strong><small>${escapeHTML(item.detail)}</small></span>${game === key ? icon('check', 'preset-action') : icon('next','preset-action')}</a>`
     ).join('');
     return;
   }

@@ -7,9 +7,10 @@
   {{head}}
 </head>
 <body data-page="{{page}}" data-mode="{{mode}}" data-game="{{game}}">
-<a class="skip" href="#main">{{skip}}</a>
+<button class="skip" type="button" hidden>{{skip}}</button>
+<noscript><a class="skip" href="#main">{{skip}}</a></noscript>
 <header class="app-header"><div class="header-inner">
-  <a class="brand" href="{{home}}" aria-label="{{homeLabel}}"><img src="/favicon.svg" width="39" height="39" alt=""><span>{{brand}}</span></a>
+  <a class="brand" href="{{home}}" data-google-vignette="false" aria-label="{{homeLabel}}"><img src="/favicon.svg" width="39" height="39" alt=""><span>{{brand}}</span></a>
   <nav class="main-nav" aria-label="{{tools}}">{{nav}}</nav>
   <div class="header-actions">{{historyButton}}{{languageSelect}}</div>
 </div></header>

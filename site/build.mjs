@@ -1,5 +1,5 @@
 import {readFile,writeFile,mkdir,readdir,copyFile,rm} from 'node:fs/promises';
-import {resolve,join} from 'node:path';
+import {basename,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import sharp from 'sharp';
@@ -32,20 +32,37 @@ if ((slot || cmp) && (!/^\d+$/.test(slot) || !/^https:\/\//.test(cmp))) {
 const config={publisher,slot,cmp,google:process.env.GOOGLE_SITE_VERIFICATION||'',contact:process.env.CONTACT_EMAIL||'skhhe2003@gmail.com'};
 if(!/^[^\s@?&#"<>]+@[^\s@?&#"<>]+\.[^\s@?&#"<>]+$/.test(config.contact))throw Error('Invalid contact email');
 const scripts={};
+const staticPath = file => '/static/' + basename(file);
 async function bundle(entry,name,define={}){
- const result=await build({entryPoints:{[name]:entry},outdir:join(out,'static'),entryNames:'[name]-[hash]',chunkNames:'chunk-[hash]',bundle:true,minify:true,format:'esm',splitting:true,target:'es2022',metafile:true,define});
- const output=Object.entries(result.metafile.outputs).find(([,v])=>v.entryPoint===entry)[0];
- return '/static/'+output.split(/[\\/]/).pop();
+ const result=await build({entryPoints:{[name]:entry},outdir:join(out,'static'),entryNames:'[name]-[hash]',chunkNames:'chunk-[hash]',bundle:true,minify:true,charset:'utf8',format:'esm',splitting:true,target:'es2022',metafile:true,define});
+ const outputs=result.metafile.outputs;
+ const [file, metadata]=Object.entries(outputs).find(([,v])=>v.entryPoint===entry);
+ return {
+   src: staticPath(file),
+   imports: metadata.imports
+     .filter(dep => dep.kind === 'import-statement' || outputs[dep.path]?.entryPoint === 'wheel.js')
+     .map(dep => ({href:staticPath(dep.path), wheelOnly:dep.kind === 'dynamic-import'})),
+ };
 }
-const style=await bundle('style.css','site');
-scripts.client=await bundle('site/client.js','client');
+const {src:style}=await bundle('style.css','site');
+scripts.client=(await bundle('site/client.js','client')).src;
 for(const lang of codes){
  scripts[lang]=await bundle('app.js','game-'+lang,{PAGE_LANGUAGE:JSON.stringify(lang),PAGE_MESSAGES:JSON.stringify(messages[lang]),PT_VARIANTS:JSON.stringify(lang==='pt'?messages['pt-PT']:{}),ENTRY_KEYS:JSON.stringify([...builtIns])});
 }
 await mkdir(join(out,'assets/clay'),{recursive:true});
+const navIcons = new Set(['wheel','ticket','dice']);
+const stageArt = new Set(['personal','group','team','speech','lotto','cards']);
+// Remove nearly invisible alpha noise while keeping the antialiased edges.
+const alphaScale = 255 / (255 - 2 * 8);
 for(const file of await readdir('assets/clay')){
  if(!file.endsWith('.png'))continue;
- await sharp('assets/clay/'+file).resize({width:300,withoutEnlargement:true}).webp({quality:84}).toFile(join(out,'assets/clay',file.replace('.png','.webp')));
+ const name = basename(file,'.png');
+ const width = navIcons.has(name) ? 96 : stageArt.has(name) ? 192 : 144;
+ await sharp('assets/clay/'+file)
+   .resize({width,withoutEnlargement:true})
+   .linear([1,1,1,alphaScale],[0,0,0,-8*alphaScale])
+   .webp({quality:84})
+   .toFile(join(out,'assets/clay',name+'.webp'));
 }
 await mkdir(join(out,'share'),{recursive:true});
 for(const key of ['wheel','ticket','dice','lotto','cards']){
