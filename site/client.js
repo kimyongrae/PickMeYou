@@ -1,27 +1,30 @@
-import {legacyTarget, origin} from './routes.js';
-const legacy = legacyTarget(new URL(location.href), navigator.languages?.[0] || navigator.language);
-if (legacy) {
-  const target = new URL(legacy, location.origin);
-  const params = new URL(location.href).searchParams;
-  params.delete('lang');
-  params.delete('game');
-  target.search = params.toString();
-  location.replace(target.href);
-}
+import {languageOf, legacyTarget, origin, pagePath} from './routes.js';
 const select = document.querySelector('#language-select');
-let redirecting = Boolean(legacy);
-if (!legacy && location.pathname === '/' && select) {
+function preferredLanguage() {
   let saved;
   try { saved = localStorage.getItem('pickmeyou.language'); } catch {}
-  const choices = [...select.options];
-  const preferred = [saved, ...navigator.languages].filter(Boolean)
-    .map(tag => tag.toLowerCase().split('-')[0]).find(tag => choices.some(option => option.lang === tag));
-  const match = choices.find(option => option.lang === preferred);
-  if (match && match.lang !== document.documentElement.lang) {
-    redirecting = true;
-    location.replace(match.value + location.search);
-  }
+  return [saved, ...navigator.languages].map(languageOf).find(Boolean) || 'ko';
 }
+function followSharedLink() {
+  const url = new URL(location.href);
+  const preferred = preferredLanguage();
+  const target = legacyTarget(url, preferred);
+  if (target) {
+    if (target === url.pathname + url.search) {
+      history.replaceState(history.state, '', target);
+      return false;
+    }
+    location.replace(target);
+    return true;
+  }
+  if (url.pathname === '/' && preferred !== document.documentElement.lang) {
+    location.replace(pagePath(preferred, 'roulette') + url.search);
+    return true;
+  }
+  return false;
+}
+const redirecting = followSharedLink();
+window.addEventListener('hashchange', followSharedLink);
 function skipToMain() {
   const main = document.getElementById('main');
   main.focus({preventScroll:true});

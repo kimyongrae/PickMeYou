@@ -3,7 +3,7 @@ import {basename,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import sharp from 'sharp';
-import {origin,languages,pages,pagePath} from './routes.js';
+import {origin,languages,pages,pagePath,shortPages} from './routes.js';
 import {builtIns} from '../messages.js';
 import {render} from './render.mjs';
 import {loadCopy,readOverrides} from './copy.mjs';
@@ -82,9 +82,10 @@ for(const lang of codes){
  await put('sitemap-'+lang+'.xml',xml+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'+entries.join('\n')+'</urlset>');
 }
 await copyFile(join(out,'ko/roulette.html'),join(out,'index.html'));
-await copyFile(join(out,'ko/roulette.html'),join(out,'roulette.html'));
-await copyFile(join(out,'ko/names.html'),join(out,'names.html'));
-await copyFile(join(out,'ko/dice.html'),join(out,'numbers.html'));
+for (const name of shortPages) {
+  const page = name === 'numbers' ? 'dice' : name;
+  await copyFile(join(out, 'ko', page+'.html'), join(out, name+'.html'));
+}
 await copyFile('site/headers.txt',join(out,'_headers'));
 await put('sitemap.xml',xml+'<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+codes.map(l=>'<sitemap><loc>'+origin+'/sitemap-'+l+'.xml</loc></sitemap>').join('')+'</sitemapindex>');
 await put('robots.txt','User-agent: *\nAllow: /\n\nSitemap: '+origin+'/sitemap.xml\n');

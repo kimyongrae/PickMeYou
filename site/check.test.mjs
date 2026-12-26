@@ -92,3 +92,24 @@ test('AdSense publisher and ads.txt agree across languages and aliases',()=>{
 test('old shared URLs keep the game and language',()=>{
  for(const [from,to] of [['/roulette?lang=en-GB','/en/roulette'],['/numbers?game=cards&lang=fr-CA','/fr/cards'],['/?lang=ja','/ja/roulette'],['/ko/roulette',null],['/numbers?game=unknown','/ko/dice'],['/typo',null]])assert.equal(legacyTarget(new URL(from,origin)),to)
 });
+test('short links and shared fragments resolve to existing language paths', () => {
+  for (const page of pages) {
+    assert.equal(read(fileFor('/'+page)), read(fileFor(pagePath('ko',page))));
+    for (const lang of Object.keys(languages)) {
+      for (const link of ['/'+page, '/#'+page, '/#/'+page, '/#/'+lang+'/'+page, '/'+lang+'/about#'+page]) {
+        assert.equal(legacyTarget(new URL(link,origin),lang),pagePath(lang,page),link);
+      }
+    }
+  }
+  for (const [link, expected] of [
+    ['/?utm_source=test#numbers?game=cards&lang=ja', '/ja/cards?utm_source=test'],
+    ['/en/roulette#names', '/en/names'],
+    ['/en/roulette#/fr/dice', '/fr/dice'],
+    ['/#dice?extra=local', '/ko/dice'],
+    ['/ko/dice#dice', '/ko/dice'],
+    ['/ko/roulette#main', null],
+    ['/ko/roulette#google_vignette', null],
+    ['/#unknown', null],
+    ['/#//example.com/dice', null],
+  ]) assert.equal(legacyTarget(new URL(link,origin)),expected,link);
+});

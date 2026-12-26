@@ -31,3 +31,17 @@
   Cache-Control: public, max-age=0, must-revalidate, no-transform
 /numbers
   Cache-Control: public, max-age=0, must-revalidate, no-transform
+/dice
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/lotto
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/cards
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/about
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/contact
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+/terms
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
