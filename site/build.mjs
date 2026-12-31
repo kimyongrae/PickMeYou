@@ -77,6 +77,7 @@ for(const key of ['wheel','ticket','dice','lotto','cards']){
  await sharp({create:{width:1200,height:630,channels:3,background:'#edf2fb'}}).composite([{input:picture,gravity:'centre'}]).png({palette:true}).toFile(join(out,'share',key+'.png'));
 }
 await copyFile('favicon.svg',join(out,'favicon.svg'));
+await copyFile('favicon.ico',join(out,'favicon.ico'));
 for(const f of ['applause.mp3','dice-roll.mp3'])await copyFile('assets/'+f,join(out,'assets',f));
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n';
 for(const lang of codes){
