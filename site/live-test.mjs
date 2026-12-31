@@ -26,7 +26,7 @@ const ads = await get('/ads.txt');
 assert.equal(ads.status,200);
 assert.match(ads.headers.get('content-type'),/^text\/plain/);
 assert.equal((await ads.text()).trim(),'google.com, '+publisher.slice(3)+', DIRECT, f08c47fec0942fa0');
-assert.ok(!home.includes('class="related"') && !home.includes('/rss.xml'));
+assert.ok(!home.includes('class="related"') && home.includes('type="application/rss+xml"'));
 for(const marker of ['067ce825069cbb3bf0c4831953c4faf6d871d135','1B679955FB88C4882191A16103CA7FAA'])assert.ok(home.includes(marker));
 for(const lang of Object.keys(languages))await Promise.all(pages.map(page=>pageCheck(pagePath(lang,page),lang,page)));
 await Promise.all(pages.map(page=>pageCheck('/'+page,'ko',page)));
@@ -45,7 +45,12 @@ const redirect=await get('/numbers?game=cards&lang=ja');
 assert.equal(redirect.status,200);
 assert.match(await redirect.text(),/type="module"/);
 assert.equal((await get('/this-feature-does-not-exist')).status,404);
-assert.equal((await get('/rss.xml')).status,404);
+for(const lang of Object.keys(languages)){
+ const feed=await get((lang==='ko'?'':'/'+lang)+'/rss.xml');
+ assert.equal(feed.status,200);
+ assert.match(feed.headers.get('content-type'),/xml/i);
+ assert.ok((await feed.text()).includes('<language>'+lang+'</language>'));
+}
 assert.equal((await get('/site/deploy.mjs')).status,404);
 const stylesheet=home.match(/href="(\/static\/site-[^"]+\.css)"/)[1];
 assert.match((await get(stylesheet)).headers.get('cache-control'),/immutable/);

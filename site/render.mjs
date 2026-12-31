@@ -37,6 +37,7 @@ export function render({lang,page,books,editorial,messages,template,scripts,styl
 <meta name="google-adsense-account" content="${config.publisher}">
 <meta name="description" content="${escape(description)}">
 <link rel="canonical" href="${absolute}">
+<link rel="alternate" type="application/rss+xml" title="${brand}" href="${origin}${lang==='ko'?'':'/'+lang}/rss.xml">
 ${alt}
 <link rel="alternate" hreflang="x-default" href="${origin+pagePath('en',page)}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="${brand}">

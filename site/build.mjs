@@ -4,9 +4,9 @@ import {basename,resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import sharp from 'sharp';
-import {origin,languages,pages,pagePath,shortPages} from './routes.js';
+import {origin,languages,pages,pagePath,shortPages,games} from './routes.js';
 import {builtIns} from '../messages.js';
-import {render} from './render.mjs';
+import {render,escape} from './render.mjs';
 import {loadCopy,readOverrides} from './copy.mjs';
 
 const project=fileURLToPath(new URL('../',import.meta.url));
@@ -80,6 +80,18 @@ await copyFile('favicon.svg',join(out,'favicon.svg'));
 for(const f of ['applause.mp3','dice-roll.mp3'])await copyFile('assets/'+f,join(out,'assets',f));
 const xml='<?xml version="1.0" encoding="UTF-8"?>\n';
 for(const lang of codes){
+ const feedPath = lang === 'ko' ? '/rss.xml' : '/'+lang+'/rss.xml';
+ const items = games.map(page => {
+   const {title,description} = books[lang][page];
+   const link = origin + pagePath(lang,page);
+   return '<item><title>'+escape(title)+'</title><link>'+link+'</link><guid>'+link+'</guid><description>'+escape(description)+'</description></item>';
+ });
+ const [channelTitle,channelDescription] = editorial[lang].about;
+ await put(feedPath.slice(1),xml+'<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'+
+   '<title>'+escape(channelTitle)+'</title><link>'+origin+pagePath(lang,'roulette')+'</link>'+
+   '<description>'+escape(channelDescription)+'</description><language>'+lang+'</language>'+
+   '<atom:link href="'+origin+feedPath+'" rel="self" type="application/rss+xml"/>'+
+   items.join('\n')+'</channel></rss>');
  const entries=[];
  for(const page of pages){
    const path=pagePath(lang,page);

@@ -25,7 +25,7 @@ test('Standalone pages: metadata, headings, language pairs, structured data, acc
     assert.deepEqual(Object.keys(messages[lang]).sort(),Object.keys(messages.en).sort());
     for(const page of pages){
       const path=pagePath(lang,page),html=read(fileFor(path));
-      assert.ok(!html.includes('class="related"') && !html.includes('/rss.xml'),path);
+      assert.ok(!html.includes('class="related"') && html.includes('type="application/rss+xml"'),path);
       assert.ok(html.includes('<html lang="'+lang+'">'));
       assert.equal((html.match(/<h1\b/g)||[]).length,1);
       for(const [set,regex] of [[titles,/<title>([^<]+)</],[descriptions,/<meta name="description" content="([^"]+)"/],[headings,/<h1[^>]*>([^<]+)</]]){
@@ -97,7 +97,18 @@ test('sitemap index, all alternates, robots and initial HTML verification tokens
  for(const {loc} of index)for(const entry of xml(new URL(loc).pathname.slice(1)).urlset.url){assert.equal(entry['xhtml:link'].length,8);found.add(entry.loc)}
  assert.deepEqual(found,expected);
  assert.ok(read('robots.txt').includes('Sitemap: '+origin+'/sitemap.xml'));
- assert.equal(existsSync('dist/rss.xml'),false);
+ for (const lang of Object.keys(languages)) {
+   const feed = (lang==='ko'?'':lang+'/')+'rss.xml';
+   const {channel} = xml(feed).rss;
+   assert.equal(channel.language,lang);
+   assert.ok(channel.title && channel.description);
+   assert.deepEqual(channel.item.map(item=>item.link),games.map(page=>origin+pagePath(lang,page)));
+   for(const item of channel.item) {
+     assert.equal(item.guid,item.link);
+     assert.ok(item.title && item.description);
+     assert.ok(read(fileFor(new URL(item.link).pathname)).includes('href="'+origin+'/'+feed+'"'));
+   }
+ }
  assert.ok(!read('robots.txt').includes('Disallow: /'));
  assert.ok(read('index.html').includes('067ce825069cbb3bf0c4831953c4faf6d871d135'));assert.ok(read('index.html').includes('1B679955FB88C4882191A16103CA7FAA'));
 });
