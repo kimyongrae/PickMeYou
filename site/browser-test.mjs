@@ -96,7 +96,10 @@ try {
  await p.locator('#play:enabled').waitFor();
  await p.goto('/');
  await p.waitForURL('**/en/roulette');
- await p.goto('/ko/roulette?source=test');
+ await p.locator('.translations a[lang="ko"]').click();
+ await p.waitForURL('**/ko/roulette');
+ await p.goto('/?source=test');
+ await p.waitForURL('**/ko/roulette?source=test');
  const currentURL = p.url();
  await p.keyboard.press('Tab');
  assert.equal(await p.locator('button.skip').evaluate(el => document.activeElement === el), true);

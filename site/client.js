@@ -17,8 +17,9 @@ function followSharedLink() {
     location.replace(target);
     return true;
   }
-  if (url.pathname === '/' && preferred !== document.documentElement.lang) {
-    location.replace(pagePath(preferred, 'roulette') + url.search);
+  // The root is a language entry point, including for the default Korean locale.
+  if (url.pathname === '/') {
+    location.replace(pagePath(preferred, 'roulette') + url.search + url.hash);
     return true;
   }
   return false;
